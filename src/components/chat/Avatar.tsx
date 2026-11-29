@@ -13,7 +13,7 @@ const SIZES = {
 export default function Avatar({ name, photo, size = 'md' }: AvatarProps) {
   return (
     <span
-      className={`${SIZES[size]} shrink-0 overflow-hidden rounded-full border border-slate-700 bg-slate-800 flex items-center justify-center font-medium text-slate-300`}
+      className={`${SIZES[size]} shrink-0 overflow-hidden rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-medium text-slate-700 dark:text-slate-300`}
     >
       {photo ? (
         // eslint-disable-next-line @next/next/no-img-element

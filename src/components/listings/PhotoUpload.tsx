@@ -63,8 +63,8 @@ export default function PhotoUpload({ photos, onChange, disabled = false }: Phot
           {photos.map((photo, index) => (
             <li
               key={previews[index]}
-              className={`relative aspect-square rounded-md overflow-hidden bg-slate-800 border ${
-                index === 0 ? 'border-brand-500' : 'border-slate-700'
+              className={`relative aspect-square rounded-md overflow-hidden bg-slate-100 dark:bg-slate-800 border ${
+                index === 0 ? 'border-brand-500' : 'border-slate-300 dark:border-slate-700'
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview */}
@@ -73,7 +73,7 @@ export default function PhotoUpload({ photos, onChange, disabled = false }: Phot
                 type="button"
                 onClick={() => removePhoto(index)}
                 disabled={disabled}
-                className="absolute top-1 right-1 rounded-full bg-black/70 p-1 text-white hover:bg-red-600"
+                className="absolute top-1 right-1 rounded-full bg-black/50 dark:bg-black/70 p-1 text-white hover:bg-red-600"
                 aria-label={`Remove photo ${index + 1}`}
               >
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -89,7 +89,7 @@ export default function PhotoUpload({ photos, onChange, disabled = false }: Phot
                   type="button"
                   onClick={() => makeMain(index)}
                   disabled={disabled}
-                  className="absolute bottom-0 inset-x-0 bg-black/60 py-0.5 text-center text-[11px] text-white hover:bg-black/80"
+                  className="absolute bottom-0 inset-x-0 bg-black/50 dark:bg-black/60 py-0.5 text-center text-[11px] text-white hover:bg-black/70 dark:hover:bg-black/80"
                 >
                   Make cover
                 </button>
@@ -116,7 +116,7 @@ export default function PhotoUpload({ photos, onChange, disabled = false }: Phot
           } ${
             isDragging
               ? 'border-brand-500 bg-brand-500/10'
-              : 'border-slate-700 bg-slate-950 hover:border-slate-500'
+              : 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-slate-400 dark:hover:border-slate-500'
           }`}
         >
           <input
@@ -134,7 +134,7 @@ export default function PhotoUpload({ photos, onChange, disabled = false }: Phot
           <svg className="w-7 h-7 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
           </svg>
-          <span className="text-sm font-medium text-white">
+          <span className="text-sm font-medium text-slate-900 dark:text-white">
             {photos.length > 0 ? 'Add more photos' : 'Add photos'}
           </span>
           <span className="text-xs text-slate-500">
@@ -144,7 +144,7 @@ export default function PhotoUpload({ photos, onChange, disabled = false }: Phot
         </label>
       )}
 
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
     </div>
   );
 }

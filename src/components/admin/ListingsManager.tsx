@@ -127,11 +127,11 @@ export default function ListingsManager({ initialFilter, initialQuery }: { initi
       </div>
 
       {error ? (
-        <p className="glass-card p-8 text-center text-red-300" role="alert">{error}</p>
+        <p className="glass-card p-8 text-center text-red-700 dark:text-red-300" role="alert">{error}</p>
       ) : (
         <div className={`glass-card overflow-x-auto rounded-lg ${loading ? 'opacity-60' : ''}`} aria-busy={loading}>
           <table className="w-full min-w-[900px] text-left text-sm">
-            <thead className="border-b border-slate-800 text-xs uppercase tracking-wide text-slate-500">
+            <thead className="border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-4 py-3 font-medium">Listing</th>
                 <th className="px-4 py-3 font-medium">Seller</th>
@@ -142,25 +142,25 @@ export default function ListingsManager({ initialFilter, initialQuery }: { initi
                 <th className="px-4 py-3 font-medium text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {rows.length === 0 && !loading && (
-                <tr><td colSpan={7} className="px-4 py-10 text-center text-slate-400">No listings match.</td></tr>
+                <tr><td colSpan={7} className="px-4 py-10 text-center text-slate-600 dark:text-slate-400">No listings match.</td></tr>
               )}
               {rows.map((l) => (
-                <tr key={l.id} className="hover:bg-slate-800/40">
+                <tr key={l.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td className="px-4 py-3">
                     {l.status === 'active' ? (
-                      <Link href={`/listings/${l.id}`} className="font-medium text-slate-100 hover:underline">{l.title}</Link>
+                      <Link href={`/listings/${l.id}`} className="font-medium text-slate-900 dark:text-slate-100 hover:underline">{l.title}</Link>
                     ) : (
-                      <span className="font-medium text-slate-300">{l.title}</span>
+                      <span className="font-medium text-slate-700 dark:text-slate-300">{l.title}</span>
                     )}
                     <div className="text-xs text-slate-500">{l.category}</div>
                   </td>
                   <td className="px-4 py-3">
-                    <Link href={`/admin/users/${l.seller_id}`} className="text-slate-300 hover:underline">{l.seller_name ?? 'Deleted account'}</Link>
+                    <Link href={`/admin/users/${l.seller_id}`} className="text-slate-700 dark:text-slate-300 hover:underline">{l.seller_name ?? 'Deleted account'}</Link>
                   </td>
-                  <td className="px-4 py-3 text-slate-300">{formatPrice(Number(l.asking_price))}</td>
-                  <td className="px-4 py-3 text-slate-400">{l.offers}</td>
+                  <td className="px-4 py-3 text-slate-700 dark:text-slate-300">{formatPrice(Number(l.asking_price))}</td>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-400">{l.offers}</td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className={STATUS_BADGE[l.status]}>{l.status}</span>
@@ -172,7 +172,7 @@ export default function ListingsManager({ initialFilter, initialQuery }: { initi
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-2">
                       {l.status === 'active' && l.flagged && (
-                        <button type="button" disabled={busy !== null} onClick={() => act(l, 'clear')} className="btn-ghost border border-slate-700 px-2.5 py-1 text-xs hover:bg-slate-700">It&apos;s fine</button>
+                        <button type="button" disabled={busy !== null} onClick={() => act(l, 'clear')} className="btn-ghost border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-xs hover:bg-slate-200 dark:hover:bg-slate-700">It&apos;s fine</button>
                       )}
                       {l.status === 'active' && (
                         <button type="button" disabled={busy !== null} onClick={() => act(l, 'remove')} className="btn-danger px-2.5 py-1 text-xs">Remove</button>

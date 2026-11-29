@@ -29,8 +29,8 @@ function SettingsRow({ href, onClick, children, danger = false }: {
   children: React.ReactNode;
   danger?: boolean;
 }) {
-  const className = `flex w-full items-center justify-between px-4 py-3.5 text-left text-sm transition-colors hover:bg-slate-800/60 ${
-    danger ? 'text-red-400' : 'text-slate-200'
+  const className = `flex w-full items-center justify-between px-4 py-3.5 text-left text-sm transition-colors hover:bg-slate-100 dark:hover:bg-slate-800/60 ${
+    danger ? 'text-red-600 dark:text-red-400' : 'text-slate-800 dark:text-slate-200'
   }`;
   const chevron = !danger && (
     <svg className="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -228,17 +228,17 @@ export default function SettingsPage() {
   return (
     <div className="max-w-xl mx-auto space-y-6">
       <div className="flex items-center gap-3">
-        <Link href="/profile" className="rounded-md p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white" aria-label="Back to profile">
+        <Link href="/profile" className="rounded-md p-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white" aria-label="Back to profile">
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
         </Link>
-        <h1 className="text-2xl font-semibold text-white">Settings</h1>
+        <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">Settings</h1>
       </div>
 
       {/* Profile details */}
       <section className="glass-card p-5 sm:p-6">
-        <h2 className="text-sm font-medium text-slate-400 mb-4">Profile</h2>
+        <h2 className="text-sm font-medium text-slate-600 dark:text-slate-400 mb-4">Profile</h2>
 
         {loading ? (
           <div className="space-y-4" aria-busy="true">
@@ -249,19 +249,19 @@ export default function SettingsPage() {
         ) : (
           <form onSubmit={handleSave} className="space-y-5">
             {error && (
-              <div role="alert" className="rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+              <div role="alert" className="rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300">
                 {error}
               </div>
             )}
 
             <fieldset disabled={saving} className="space-y-5">
               <div className="flex items-center gap-4">
-                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border border-slate-700 bg-slate-800 flex items-center justify-center">
+                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                   {shownPhoto ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={shownPhoto} alt="" className="h-full w-full object-cover" />
                   ) : (
-                    <span className="text-2xl font-semibold text-slate-300">{form.name.charAt(0).toUpperCase() || '?'}</span>
+                    <span className="text-2xl font-semibold text-slate-700 dark:text-slate-300">{form.name.charAt(0).toUpperCase() || '?'}</span>
                   )}
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -278,7 +278,7 @@ export default function SettingsPage() {
                     />
                   </label>
                   {newPhoto && (
-                    <button type="button" onClick={() => setNewPhoto(null)} className="text-xs text-slate-400 hover:text-white text-left">
+                    <button type="button" onClick={() => setNewPhoto(null)} className="text-xs text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-left">
                       Undo
                     </button>
                   )}
@@ -286,7 +286,7 @@ export default function SettingsPage() {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="name" className="text-sm font-medium text-slate-200">Name</label>
+                <label htmlFor="name" className="text-sm font-medium text-slate-800 dark:text-slate-200">Name</label>
                 <input
                   id="name"
                   type="text"
@@ -298,7 +298,7 @@ export default function SettingsPage() {
               </div>
 
               <div className="space-y-2">
-                <span id="year-label" className="text-sm font-medium text-slate-200">Year of study</span>
+                <span id="year-label" className="text-sm font-medium text-slate-800 dark:text-slate-200">Year of study</span>
                 <div role="radiogroup" aria-labelledby="year-label" className="flex flex-wrap gap-2">
                   {YEARS.map((year) => (
                     <button
@@ -309,8 +309,8 @@ export default function SettingsPage() {
                       onClick={() => setForm({ ...form, year_of_study: year })}
                       className={`h-10 w-12 rounded-md border text-sm transition-colors ${
                         form.year_of_study === year
-                          ? 'border-brand-500 bg-brand-500/10 text-white'
-                          : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-500'
+                          ? 'border-brand-500 bg-brand-500/10 text-slate-900 dark:text-white'
+                          : 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500'
                       }`}
                     >
                       {year}
@@ -320,7 +320,7 @@ export default function SettingsPage() {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="branch" className="text-sm font-medium text-slate-200">Branch / course</label>
+                <label htmlFor="branch" className="text-sm font-medium text-slate-800 dark:text-slate-200">Branch / course</label>
                 <input
                   id="branch"
                   type="text"
@@ -344,12 +344,12 @@ export default function SettingsPage() {
 
       {/* Account */}
       <section className="glass-card overflow-hidden">
-        <h2 className="px-4 pt-4 pb-2 text-sm font-medium text-slate-400">Account</h2>
+        <h2 className="px-4 pt-4 pb-2 text-sm font-medium text-slate-600 dark:text-slate-400">Account</h2>
         <div className="px-4 pb-3 text-sm">
           <div className="text-slate-500 text-xs">College email</div>
-          <div className="text-slate-200 truncate">{email || ' '}</div>
+          <div className="text-slate-800 dark:text-slate-200 truncate">{email || ' '}</div>
         </div>
-        <div className="divide-y divide-slate-800 border-t border-slate-800">
+        <div className="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800">
           <SettingsRow href="/listings/my">My listings</SettingsRow>
           <SettingsRow href="/reset-password">Change password</SettingsRow>
           {isAdmin && <SettingsRow href="/admin">Admin dashboard</SettingsRow>}
@@ -363,19 +363,19 @@ export default function SettingsPage() {
       </section>
 
       <Modal isOpen={deleteOpen} onClose={() => !deleting && setDeleteOpen(false)} title="Delete your account?">
-        <div className="space-y-4 text-sm text-slate-300">
+        <div className="space-y-4 text-sm text-slate-700 dark:text-slate-300">
           <p>
             This permanently deletes your profile, your photos, your listings, your offers, your messages and the ratings you
             gave and received. It can&apos;t be undone.
           </p>
-          <ul className="ml-5 list-disc space-y-1 text-slate-400">
+          <ul className="ml-5 list-disc space-y-1 text-slate-600 dark:text-slate-400">
             <li>Your chats also disappear for the people you were chatting with.</li>
             <li>Reports you made stay, without your name, so moderators can finish reviewing them.</li>
             <li>If you have warnings or a ban, we keep a scrambled copy of your email so they still apply if you sign up again.</li>
             <li>You can&apos;t delete your account while a report about you is waiting for review.</li>
           </ul>
-          <label htmlFor="delete-confirm" className="block text-slate-400">
-            Type <span className="font-mono text-white">DELETE</span> to confirm
+          <label htmlFor="delete-confirm" className="block text-slate-600 dark:text-slate-400">
+            Type <span className="font-mono text-slate-900 dark:text-white">DELETE</span> to confirm
           </label>
           <input
             id="delete-confirm"

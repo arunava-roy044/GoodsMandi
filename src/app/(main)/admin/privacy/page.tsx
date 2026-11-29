@@ -63,11 +63,11 @@ const STATUS_BADGE: Record<PrivacyRequestStatus, string> = {
 const dateTime = (iso: string) =>
   new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 
-function Stat({ label, value, tone = 'text-white' }: { label: string; value: number | string; tone?: string }) {
+function Stat({ label, value, tone = 'text-slate-900 dark:text-white' }: { label: string; value: number | string; tone?: string }) {
   return (
     <div className="glass-card rounded-lg px-4 py-3 text-center">
       <div className={`text-xl font-bold ${tone}`}>{value}</div>
-      <div className="text-xs font-semibold text-slate-400">{label}</div>
+      <div className="text-xs font-semibold text-slate-600 dark:text-slate-400">{label}</div>
     </div>
   );
 }
@@ -219,33 +219,33 @@ export default function AdminPrivacyPage() {
       type="button"
       onClick={() => setTab(value)}
       className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-        tab === value ? 'bg-slate-700 text-white shadow-sm' : 'text-slate-400 hover:bg-slate-700/50 hover:text-slate-200'
+        tab === value ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/50 hover:text-slate-800 dark:hover:text-slate-200'
       }`}
     >
       {label}
       {count !== undefined && count > 0 && (
-        <span className="ml-2 rounded-full bg-slate-600 px-2 py-0.5 text-xs text-slate-100">{count}</span>
+        <span className="ml-2 rounded-full bg-slate-300 dark:bg-slate-600 px-2 py-0.5 text-xs text-slate-900 dark:text-slate-100">{count}</span>
       )}
     </button>
   );
 
   return (
     <div>
-      <h2 className="text-2xl font-semibold text-slate-100">Privacy &amp; data</h2>
-      <p className="mt-1 mb-6 text-slate-400">Requests and complaints from students, consent records, and data incidents.</p>
+      <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">Privacy &amp; data</h2>
+      <p className="mt-1 mb-6 text-slate-600 dark:text-slate-400">Requests and complaints from students, consent records, and data incidents.</p>
 
       {overview && (
         <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           <Stat label="Accounts" value={overview.accounts} />
-          <Stat label="With consent" value={overview.with_consent} tone="text-emerald-400" />
-          <Stat label="No consent record" value={overview.without_consent} tone={overview.without_consent > 0 ? 'text-amber-400' : 'text-white'} />
-          <Stat label="Open requests" value={overview.open_requests} tone={overview.open_requests > 0 ? 'text-amber-400' : 'text-white'} />
-          <Stat label="Overdue" value={overview.overdue_requests} tone={overview.overdue_requests > 0 ? 'text-red-400' : 'text-white'} />
-          <Stat label="Open incidents" value={overview.open_incidents} tone={overview.open_incidents > 0 ? 'text-red-400' : 'text-white'} />
+          <Stat label="With consent" value={overview.with_consent} tone="text-emerald-600 dark:text-emerald-400" />
+          <Stat label="No consent record" value={overview.without_consent} tone={overview.without_consent > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-900 dark:text-white'} />
+          <Stat label="Open requests" value={overview.open_requests} tone={overview.open_requests > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-900 dark:text-white'} />
+          <Stat label="Overdue" value={overview.overdue_requests} tone={overview.overdue_requests > 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-900 dark:text-white'} />
+          <Stat label="Open incidents" value={overview.open_incidents} tone={overview.open_incidents > 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-900 dark:text-white'} />
         </div>
       )}
 
-      <div className="mb-6 inline-flex space-x-1 rounded-lg bg-slate-800/50 p-1">
+      <div className="mb-6 inline-flex space-x-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 p-1">
         {tabButton('requests', 'Requests', overview?.open_requests)}
         {tabButton('incidents', 'Incidents', overview?.open_incidents)}
         {tabButton('consent', 'Consent')}
@@ -254,11 +254,11 @@ export default function AdminPrivacyPage() {
       {tab === 'requests' && (
         <section aria-label="Requests">
           <div className="mb-4 flex gap-4 text-sm">
-            <button type="button" onClick={() => setShowClosed(false)} className={showClosed ? 'text-slate-400 hover:text-white' : 'font-medium text-white underline underline-offset-4'}>Open</button>
-            <button type="button" onClick={() => setShowClosed(true)} className={showClosed ? 'font-medium text-white underline underline-offset-4' : 'text-slate-400 hover:text-white'}>Closed</button>
+            <button type="button" onClick={() => setShowClosed(false)} className={showClosed ? 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white' : 'font-medium text-slate-900 dark:text-white underline underline-offset-4'}>Open</button>
+            <button type="button" onClick={() => setShowClosed(true)} className={showClosed ? 'font-medium text-slate-900 dark:text-white underline underline-offset-4' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}>Closed</button>
           </div>
           {shownRequests.length === 0 ? (
-            <p className="glass-card p-8 text-center text-slate-400">{showClosed ? 'No closed requests yet.' : 'No open requests. Nothing to answer right now.'}</p>
+            <p className="glass-card p-8 text-center text-slate-600 dark:text-slate-400">{showClosed ? 'No closed requests yet.' : 'No open requests. Nothing to answer right now.'}</p>
           ) : (
             <ul className="space-y-4">
               {shownRequests.map((r) => {
@@ -266,17 +266,17 @@ export default function AdminPrivacyPage() {
                 return (
                   <li key={r.id} className="glass-card rounded-lg p-5">
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-medium text-slate-100">{kindLabel(r.kind)}</span>
+                      <span className="font-medium text-slate-900 dark:text-slate-100">{kindLabel(r.kind)}</span>
                       <span className={STATUS_BADGE[r.status]}>{PRIVACY_REQUEST_STATUS_LABEL[r.status]}</span>
                       {overdue && <span className="badge-danger">Overdue</span>}
-                      <span className="text-sm text-slate-400">{r.user?.name ?? 'Deleted account'} · {timeAgo(r.created_at)}</span>
+                      <span className="text-sm text-slate-600 dark:text-slate-400">{r.user?.name ?? 'Deleted account'} · {timeAgo(r.created_at)}</span>
                     </div>
-                    <p className="mt-3 whitespace-pre-wrap rounded-lg border border-slate-700/50 bg-slate-900/50 p-3 text-slate-300">{r.message}</p>
+                    <p className="mt-3 whitespace-pre-wrap rounded-lg border border-slate-200 dark:border-slate-700/50 bg-white/80 dark:bg-slate-900/50 p-3 text-slate-700 dark:text-slate-300">{r.message}</p>
                     <p className="mt-2 text-xs text-slate-500">
                       {r.resolved_at ? `Closed ${dateTime(r.resolved_at)}` : `Reply due by ${dateTime(r.due_at)}`}
                     </p>
                     {r.admin_note && (
-                      <p className="mt-2 text-sm text-slate-300"><span className="text-slate-500">Last reply: </span>{r.admin_note}</p>
+                      <p className="mt-2 text-sm text-slate-700 dark:text-slate-300"><span className="text-slate-500">Last reply: </span>{r.admin_note}</p>
                     )}
                     {isOpen(r) && (
                       <div className="mt-4 space-y-3">
@@ -294,7 +294,7 @@ export default function AdminPrivacyPage() {
                             <button type="button" disabled={busy !== null} onClick={() => updateRequest(r, 'in_progress')} className="btn-secondary px-3 py-1.5 text-sm">Start handling</button>
                           )}
                           <button type="button" disabled={busy !== null} onClick={() => updateRequest(r, 'resolved')} className="btn-primary px-3 py-1.5 text-sm">Resolve</button>
-                          <button type="button" disabled={busy !== null} onClick={() => updateRequest(r, 'rejected')} className="btn-ghost border border-slate-700 px-3 py-1.5 text-sm hover:bg-slate-700">Can&apos;t do this</button>
+                          <button type="button" disabled={busy !== null} onClick={() => updateRequest(r, 'rejected')} className="btn-ghost border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-sm hover:bg-slate-200 dark:hover:bg-slate-700">Can&apos;t do this</button>
                         </div>
                       </div>
                     )}
@@ -308,17 +308,17 @@ export default function AdminPrivacyPage() {
 
       {tab === 'incidents' && (
         <section aria-label="Incidents" className="space-y-6">
-          <div className="rounded-md border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+          <div className="rounded-md border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
             If a data breach is likely to affect students, the Digital Personal Data Protection Act (section 8(6)) requires telling the Data Protection Board of India and each affected person. The form and the deadline are set in the DPDP Rules, so check them straight away and write down every step here. Don&apos;t put students&apos; personal data in these notes.
           </div>
 
           <form onSubmit={logIncident} className="glass-card space-y-3 rounded-lg p-5">
-            <h2 className="text-lg font-semibold text-white">Log an incident</h2>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Log an incident</h2>
             <textarea value={summary} onChange={(e) => setSummary(e.target.value)} rows={3} maxLength={2000} className="input-field w-full" placeholder="What happened?" aria-label="What happened" disabled={busy !== null} />
             <div className="grid gap-3 sm:grid-cols-2">
               <input value={dataAffected} onChange={(e) => setDataAffected(e.target.value)} maxLength={1000} className="input-field" placeholder="What kind of data was involved?" aria-label="Kind of data involved" disabled={busy !== null} />
               <input value={peopleAffected} onChange={(e) => setPeopleAffected(e.target.value.replace(/\D/g, '').slice(0, 7))} inputMode="numeric" className="input-field" placeholder="How many people (if known)?" aria-label="How many people" disabled={busy !== null} />
-              <label className="text-xs text-slate-400">
+              <label className="text-xs text-slate-600 dark:text-slate-400">
                 When did it happen (if known)?
                 <input type="datetime-local" value={occurredAt} onChange={(e) => setOccurredAt(e.target.value)} className="input-field mt-1 w-full" disabled={busy !== null} />
               </label>
@@ -328,17 +328,17 @@ export default function AdminPrivacyPage() {
           </form>
 
           {incidents.length === 0 ? (
-            <p className="glass-card p-8 text-center text-slate-400">No incidents logged.</p>
+            <p className="glass-card p-8 text-center text-slate-600 dark:text-slate-400">No incidents logged.</p>
           ) : (
             <ul className="space-y-4">
               {incidents.map((i) => (
                 <li key={i.id} className="glass-card rounded-lg p-5">
                   <div className="flex flex-wrap items-center gap-3">
                     <span className={i.status === 'closed' ? 'badge-neutral' : i.status === 'contained' ? 'badge-info' : 'badge-danger'}>{i.status}</span>
-                    <span className="text-sm text-slate-400">Found {dateTime(i.discovered_at)}{i.occurred_at ? ` · happened ${dateTime(i.occurred_at)}` : ''}</span>
+                    <span className="text-sm text-slate-600 dark:text-slate-400">Found {dateTime(i.discovered_at)}{i.occurred_at ? ` · happened ${dateTime(i.occurred_at)}` : ''}</span>
                   </div>
-                  <p className="mt-3 whitespace-pre-wrap text-slate-200">{i.summary}</p>
-                  <dl className="mt-3 grid gap-x-6 gap-y-1 text-sm text-slate-400 sm:grid-cols-2">
+                  <p className="mt-3 whitespace-pre-wrap text-slate-800 dark:text-slate-200">{i.summary}</p>
+                  <dl className="mt-3 grid gap-x-6 gap-y-1 text-sm text-slate-600 dark:text-slate-400 sm:grid-cols-2">
                     {i.data_affected && <div><dt className="inline text-slate-500">Data: </dt><dd className="inline">{i.data_affected}</dd></div>}
                     {i.people_affected !== null && <div><dt className="inline text-slate-500">People: </dt><dd className="inline">{i.people_affected}</dd></div>}
                     {i.actions_taken && <div className="sm:col-span-2"><dt className="inline text-slate-500">Done: </dt><dd className="inline">{i.actions_taken}</dd></div>}
@@ -353,10 +353,10 @@ export default function AdminPrivacyPage() {
                       <button type="button" disabled={busy !== null} onClick={() => updateIncident(i.id, { people_notified_at: new Date().toISOString() })} className="btn-secondary px-3 py-1.5 text-sm">Affected people were told now</button>
                     )}
                     {i.status === 'open' && (
-                      <button type="button" disabled={busy !== null} onClick={() => updateIncident(i.id, { status: 'contained' })} className="btn-ghost border border-slate-700 px-3 py-1.5 text-sm hover:bg-slate-700">Mark contained</button>
+                      <button type="button" disabled={busy !== null} onClick={() => updateIncident(i.id, { status: 'contained' })} className="btn-ghost border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-sm hover:bg-slate-200 dark:hover:bg-slate-700">Mark contained</button>
                     )}
                     {i.status !== 'closed' && (
-                      <button type="button" disabled={busy !== null} onClick={() => updateIncident(i.id, { status: 'closed' })} className="btn-ghost border border-slate-700 px-3 py-1.5 text-sm hover:bg-slate-700">Close</button>
+                      <button type="button" disabled={busy !== null} onClick={() => updateIncident(i.id, { status: 'closed' })} className="btn-ghost border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-sm hover:bg-slate-200 dark:hover:bg-slate-700">Close</button>
                     )}
                   </div>
                 </li>
@@ -369,16 +369,16 @@ export default function AdminPrivacyPage() {
       {tab === 'consent' && overview && (
         <section aria-label="Consent" className="space-y-6">
           <div className="glass-card rounded-lg p-5">
-            <h2 className="mb-1 text-lg font-semibold text-white">Privacy Notice versions people agreed to</h2>
-            <p className="mb-4 text-sm text-slate-400">The current version is <span className="font-mono text-slate-200">{PRIVACY_NOTICE_VERSION}</span>. Everyone who signs up records which version they agreed to, and that they are 18 or older.</p>
+            <h2 className="mb-1 text-lg font-semibold text-slate-900 dark:text-white">Privacy Notice versions people agreed to</h2>
+            <p className="mb-4 text-sm text-slate-600 dark:text-slate-400">The current version is <span className="font-mono text-slate-800 dark:text-slate-200">{PRIVACY_NOTICE_VERSION}</span>. Everyone who signs up records which version they agreed to, and that they are 18 or older.</p>
             {Object.keys(overview.by_notice_version).length === 0 ? (
-              <p className="text-sm text-slate-400">No consent records yet.</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">No consent records yet.</p>
             ) : (
               <ul className="space-y-1 text-sm">
                 {Object.entries(overview.by_notice_version).map(([version, count]) => (
-                  <li key={version} className="flex justify-between border-b border-slate-800 py-1.5">
-                    <span className="font-mono text-slate-300">{version}{version === PRIVACY_NOTICE_VERSION ? ' (current)' : ''}</span>
-                    <span className="text-slate-200">{count} {count === 1 ? 'person' : 'people'}</span>
+                  <li key={version} className="flex justify-between border-b border-slate-200 dark:border-slate-800 py-1.5">
+                    <span className="font-mono text-slate-700 dark:text-slate-300">{version}{version === PRIVACY_NOTICE_VERSION ? ' (current)' : ''}</span>
+                    <span className="text-slate-800 dark:text-slate-200">{count} {count === 1 ? 'person' : 'people'}</span>
                   </li>
                 ))}
               </ul>
@@ -386,15 +386,15 @@ export default function AdminPrivacyPage() {
           </div>
 
           <div className="glass-card rounded-lg p-5">
-            <h2 className="mb-1 text-lg font-semibold text-white">Accounts with no consent record ({overview.without_consent})</h2>
-            <p className="mb-4 text-sm text-slate-400">These accounts were created before consent was recorded. Ask them to review the Privacy Notice, and do the same for everyone whenever you raise the notice version.</p>
+            <h2 className="mb-1 text-lg font-semibold text-slate-900 dark:text-white">Accounts with no consent record ({overview.without_consent})</h2>
+            <p className="mb-4 text-sm text-slate-600 dark:text-slate-400">These accounts were created before consent was recorded. Ask them to review the Privacy Notice, and do the same for everyone whenever you raise the notice version.</p>
             {noConsent.length === 0 ? (
-              <p className="text-sm text-slate-400">Everyone has a consent record.</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Everyone has a consent record.</p>
             ) : (
               <ul className="space-y-1 text-sm">
                 {noConsent.map((u) => (
-                  <li key={u.id} className="flex justify-between border-b border-slate-800 py-1.5">
-                    <Link href={`/profile/${u.id}`} className="text-brand-400 hover:underline">{u.name}</Link>
+                  <li key={u.id} className="flex justify-between border-b border-slate-200 dark:border-slate-800 py-1.5">
+                    <Link href={`/profile/${u.id}`} className="text-brand-600 dark:text-brand-400 hover:underline">{u.name}</Link>
                     <span className="text-slate-500">joined {timeAgo(u.created_at)}</span>
                   </li>
                 ))}

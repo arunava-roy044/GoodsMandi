@@ -87,11 +87,11 @@ export default function UsersTable({ initialFilter, initialQuery }: { initialFil
       </div>
 
       {error ? (
-        <p className="glass-card p-8 text-center text-red-300" role="alert">{error}</p>
+        <p className="glass-card p-8 text-center text-red-700 dark:text-red-300" role="alert">{error}</p>
       ) : (
         <div className={`glass-card overflow-x-auto rounded-lg ${loading ? 'opacity-60' : ''}`} aria-busy={loading}>
           <table className="w-full min-w-[820px] text-left text-sm">
-            <thead className="border-b border-slate-800 text-xs uppercase tracking-wide text-slate-500">
+            <thead className="border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-4 py-3 font-medium">Student</th>
                 <th className="px-4 py-3 font-medium">Course</th>
@@ -103,28 +103,28 @@ export default function UsersTable({ initialFilter, initialQuery }: { initialFil
                 <th className="px-4 py-3 font-medium">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {rows.length === 0 && !loading && (
-                <tr><td colSpan={8} className="px-4 py-10 text-center text-slate-400">No one matches.</td></tr>
+                <tr><td colSpan={8} className="px-4 py-10 text-center text-slate-600 dark:text-slate-400">No one matches.</td></tr>
               )}
               {rows.map((u) => (
-                <tr key={u.id} className="hover:bg-slate-800/40">
+                <tr key={u.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td className="px-4 py-3">
-                    <Link href={`/admin/users/${u.id}`} className="font-medium text-slate-100 hover:underline">{u.name}</Link>
+                    <Link href={`/admin/users/${u.id}`} className="font-medium text-slate-900 dark:text-slate-100 hover:underline">{u.name}</Link>
                     <div className="text-xs text-slate-500">{u.email}</div>
                   </td>
-                  <td className="px-4 py-3 text-slate-400">{u.year_of_study ? `Year ${u.year_of_study}` : '—'}{u.branch_course ? `, ${u.branch_course}` : ''}</td>
-                  <td className="px-4 py-3 text-slate-400">{formatDate(u.created_at)}</td>
-                  <td className="px-4 py-3 text-slate-400">{formatDate(u.last_sign_in_at)}</td>
-                  <td className="px-4 py-3 text-slate-300">{u.active_listings} active, {u.items_sold} sold</td>
-                  <td className="px-4 py-3 text-slate-300">{u.offers_made}</td>
-                  <td className={`px-4 py-3 ${u.reports_against > 0 ? 'text-amber-300' : 'text-slate-400'}`}>{u.reports_against}</td>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-400">{u.year_of_study ? `Year ${u.year_of_study}` : '—'}{u.branch_course ? `, ${u.branch_course}` : ''}</td>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-400">{formatDate(u.created_at)}</td>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-400">{formatDate(u.last_sign_in_at)}</td>
+                  <td className="px-4 py-3 text-slate-700 dark:text-slate-300">{u.active_listings} active, {u.items_sold} sold</td>
+                  <td className="px-4 py-3 text-slate-700 dark:text-slate-300">{u.offers_made}</td>
+                  <td className={`px-4 py-3 ${u.reports_against > 0 ? 'text-amber-700 dark:text-amber-300' : 'text-slate-600 dark:text-slate-400'}`}>{u.reports_against}</td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-1.5">
                       {u.is_admin && <span className="badge-info">Admin</span>}
                       {u.banned && <span className="badge-danger">Banned</span>}
                       {u.warning_count > 0 && <span className="badge-warning">{u.warning_count}/3 warnings</span>}
-                      {!u.is_admin && !u.banned && u.warning_count === 0 && <span className="text-slate-600">—</span>}
+                      {!u.is_admin && !u.banned && u.warning_count === 0 && <span className="text-slate-400 dark:text-slate-600">—</span>}
                     </div>
                   </td>
                 </tr>

@@ -73,30 +73,30 @@ export default function ActivityLog() {
 
   return (
     <section aria-label="Activity">
-      <h2 className="mb-1 text-2xl font-semibold text-slate-100">Activity</h2>
-      <p className="mb-5 text-slate-400">Everything admins have done, newest first. This can&apos;t be edited.</p>
+      <h2 className="mb-1 text-2xl font-semibold text-slate-900 dark:text-slate-100">Activity</h2>
+      <p className="mb-5 text-slate-600 dark:text-slate-400">Everything admins have done, newest first. This can&apos;t be edited.</p>
       <div className="mb-5">
         <FilterChips options={GROUPS} value={group} onChange={(g) => { setGroup(g); setPage(0); }} />
       </div>
 
       {error ? (
-        <p className="glass-card p-8 text-center text-red-300" role="alert">{error}</p>
+        <p className="glass-card p-8 text-center text-red-700 dark:text-red-300" role="alert">{error}</p>
       ) : (
-        <ul className={`glass-card divide-y divide-slate-800 rounded-lg ${loading ? 'opacity-60' : ''}`} aria-busy={loading}>
-          {entries.length === 0 && !loading && <li className="p-8 text-center text-slate-400">Nothing here yet.</li>}
+        <ul className={`glass-card divide-y divide-slate-200 dark:divide-slate-800 rounded-lg ${loading ? 'opacity-60' : ''}`} aria-busy={loading}>
+          {entries.length === 0 && !loading && <li className="p-8 text-center text-slate-600 dark:text-slate-400">Nothing here yet.</li>}
           {entries.map((e) => (
             <li key={e.id} className="px-5 py-3 text-sm">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span>
-                  <span className="font-medium text-slate-100">{e.admin?.name ?? 'An admin'}</span>
-                  <span className="text-slate-400"> · {actionLabel(e.action)}</span>
+                  <span className="font-medium text-slate-900 dark:text-slate-100">{e.admin?.name ?? 'An admin'}</span>
+                  <span className="text-slate-600 dark:text-slate-400"> · {actionLabel(e.action)}</span>
                   {e.target_user_id && (
-                    <span className="text-slate-400"> · <Link href={`/admin/users/${e.target_user_id}`} className="text-emerald-400 hover:underline">{e.target?.name ?? 'a student'}</Link></span>
+                    <span className="text-slate-600 dark:text-slate-400"> · <Link href={`/admin/users/${e.target_user_id}`} className="text-emerald-600 dark:text-emerald-400 hover:underline">{e.target?.name ?? 'a student'}</Link></span>
                   )}
                 </span>
                 <span className="text-xs text-slate-500">{formatDateTime(e.created_at)}</span>
               </div>
-              {e.reason && <p className="mt-0.5 text-slate-400">{e.reason}</p>}
+              {e.reason && <p className="mt-0.5 text-slate-600 dark:text-slate-400">{e.reason}</p>}
             </li>
           ))}
         </ul>

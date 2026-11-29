@@ -53,15 +53,15 @@ export default async function HomePage() {
   const sellHref = user ? '/listings/create' : '/login?next=/listings/create';
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-950 text-slate-50">
+    <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-50">
       <Navbar />
 
       <main className="flex-1">
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-12 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
             Buy and sell on campus.
           </h1>
-          <p className="text-lg text-slate-400 mb-8">
+          <p className="text-lg text-slate-600 dark:text-slate-400 mb-8">
             A marketplace for college students. Books, gadgets, cycles and room stuff from people you can meet on campus.
           </p>
           {user ? (
@@ -84,14 +84,14 @@ export default async function HomePage() {
                 </Link>
               </div>
               <p className="mt-6 text-sm text-slate-500">
-                Sign up with your <span className="text-slate-300">college email</span> to browse and post listings.
+                Sign up with your <span className="text-slate-700 dark:text-slate-300">college email</span> to browse and post listings.
               </p>
             </>
           )}
         </section>
 
         <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12" aria-labelledby="categories-heading">
-          <h2 id="categories-heading" className="text-sm font-medium text-slate-400 mb-3">
+          <h2 id="categories-heading" className="text-sm font-medium text-slate-600 dark:text-slate-400 mb-3">
             Shop by category
           </h2>
           <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -99,7 +99,7 @@ export default async function HomePage() {
               <li key={category}>
                 <Link
                   href={`/listings?category=${encodeURIComponent(category)}`}
-                  className="flex h-full items-center justify-between gap-2 rounded-md border border-slate-800 bg-slate-900 px-4 py-3 text-sm text-slate-200 hover:border-slate-600 hover:bg-slate-800/60 transition-colors"
+                  className="flex h-full items-center justify-between gap-2 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 text-sm text-slate-800 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors"
                 >
                   <span>{category}</span>
                   <span className="text-slate-500" aria-hidden="true">&rarr;</span>
@@ -112,10 +112,10 @@ export default async function HomePage() {
         <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-24" aria-labelledby="feed-heading">
           <div className="flex flex-wrap items-end justify-between gap-2 mb-4">
             <div>
-              <h2 id="feed-heading" className="text-xl font-semibold text-white">
+              <h2 id="feed-heading" className="text-xl font-semibold text-slate-900 dark:text-white">
                 Latest listings
               </h2>
-              <p className="text-sm text-slate-400 mt-1">
+              <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
                 {user
                   ? activeCount !== null
                     ? `${activeCount} ${activeCount === 1 ? 'item' : 'items'} for sale right now`
@@ -123,7 +123,7 @@ export default async function HomePage() {
                   : 'Log in to see what students are selling right now'}
               </p>
             </div>
-            <Link href="/listings" className="text-sm text-brand-400 hover:text-brand-300">
+            <Link href="/listings" className="text-sm text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
               See all listings &rarr;
             </Link>
           </div>
@@ -135,19 +135,19 @@ export default async function HomePage() {
               ))}
             </div>
           ) : (
-            <div className="rounded-lg border border-dashed border-slate-800 bg-slate-900/50 px-6 py-12 text-center">
+            <div className="rounded-lg border border-dashed border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/50 px-6 py-12 text-center">
               {user ? (
                 <>
-                  <p className="text-base font-medium text-white">No items for sale yet</p>
-                  <p className="mt-1 text-sm text-slate-400">Be the first to list something for other students.</p>
+                  <p className="text-base font-medium text-slate-900 dark:text-white">No items for sale yet</p>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Be the first to list something for other students.</p>
                   <Link href="/listings/create" className="btn-primary inline-block mt-5">
                     Sell an item
                   </Link>
                 </>
               ) : (
                 <>
-                  <p className="text-base font-medium text-white">Listings are visible to signed-in students</p>
-                  <p className="mt-1 text-sm text-slate-400">Log in or sign up with your college email to see what&apos;s for sale.</p>
+                  <p className="text-base font-medium text-slate-900 dark:text-white">Listings are visible to signed-in students</p>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Log in or sign up with your college email to see what&apos;s for sale.</p>
                   <Link href="/login" className="btn-primary inline-block mt-5">
                     Log in
                   </Link>

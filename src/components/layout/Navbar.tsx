@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import type { User } from '@supabase/supabase-js'
 import { CHAT_READ_EVENT } from '@/lib/chat'
+import ThemeToggle from '@/components/ui/ThemeToggle'
 
 export default function Navbar() {
   const [user, setUser] = useState<User | null>(null)
@@ -135,7 +136,7 @@ export default function Navbar() {
 
   const avatar = (
     <span
-      className={`h-8 w-8 shrink-0 overflow-hidden rounded-full bg-emerald-500/20 text-sm text-emerald-400 flex items-center justify-center border border-emerald-500/50`}
+      className={`h-8 w-8 shrink-0 overflow-hidden rounded-full bg-emerald-500/20 text-sm text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/50`}
     >
       {photoUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -149,7 +150,7 @@ export default function Navbar() {
   const gear = (
     <span
       className={`h-8 w-8 shrink-0 rounded-full flex items-center justify-center border transition-colors ${
-        onSettings ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300' : 'border-slate-700 text-slate-300 hover:text-white hover:border-slate-500'
+        onSettings ? 'border-emerald-500 dark:border-emerald-400 bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-slate-500'
       }`}
     >
       <svg className="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -178,7 +179,7 @@ export default function Navbar() {
       title="Notifications"
       onClick={() => setMobileMenuOpen(false)}
       className={`relative h-8 w-8 shrink-0 rounded-full flex items-center justify-center border transition-colors ${
-        onNotifications ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300' : 'border-slate-700 text-slate-300 hover:text-white hover:border-slate-500'
+        onNotifications ? 'border-emerald-500 dark:border-emerald-400 bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-slate-500'
       }`}
     >
       <svg className="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -197,12 +198,12 @@ export default function Navbar() {
     : { href: '/profile', label: 'Your profile', icon: avatar }
 
   return (
-    <nav ref={navRef} className="sticky top-0 z-50 bg-slate-950 border-b border-slate-800">
+    <nav ref={navRef} className="sticky top-0 z-50 bg-white/90 backdrop-blur dark:bg-slate-950 border-b border-slate-200 shadow-sm dark:border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0">
-              <span className="text-lg font-semibold text-white tracking-tight">GoodsMandi</span>
+              <span className="text-lg font-semibold text-slate-900 dark:text-white tracking-tight">GoodsMandi</span>
             </Link>
             <div className="hidden md:block ml-10">
               <div className="flex items-baseline space-x-4">
@@ -212,8 +213,8 @@ export default function Navbar() {
                     href={link.href}
                     className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                       isActiveLink(link)
-                        ? 'bg-white/10 text-white'
-                        : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                        ? 'bg-emerald-50 dark:bg-white/10 text-emerald-700 dark:text-white'
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     {link.name}
@@ -225,13 +226,14 @@ export default function Navbar() {
           </div>
 
           <div className="hidden md:flex items-center gap-3 ml-6">
+            <ThemeToggle />
             {user && bell}
             {user ? (
               <Link
                 href={cornerLink.href}
                 aria-label={cornerLink.label}
                 title={cornerLink.label}
-                className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950"
               >
                 {cornerLink.icon}
               </Link>
@@ -248,6 +250,7 @@ export default function Navbar() {
           </div>
 
           <div className="-mr-2 flex items-center gap-1 md:hidden">
+            <span className="p-1.5"><ThemeToggle /></span>
             {user && <span className="p-1.5">{bell}</span>}
             {user && (
               <Link href={cornerLink.href} aria-label={cornerLink.label} className="p-1.5" onClick={() => setMobileMenuOpen(false)}>
@@ -262,11 +265,11 @@ export default function Navbar() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
-              className="relative inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-800 hover:text-white focus:outline-none"
+              className="relative inline-flex items-center justify-center rounded-md p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white focus:outline-none"
             >
               <span className="sr-only">Open main menu</span>
               {chatUnreadShown > 0 && !mobileMenuOpen && (
-                <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-slate-950" aria-hidden="true" />
+                <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-950" aria-hidden="true" />
               )}
               {mobileMenuOpen ? (
                 <svg className="block h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
@@ -283,7 +286,7 @@ export default function Navbar() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden bg-slate-950 border-t border-slate-800">
+        <div className="md:hidden bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
           <div className="space-y-1 px-2 pb-3 pt-2 sm:px-3">
             {navLinks.map((link) => (
               <Link
@@ -292,8 +295,8 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block rounded-md px-3 py-2 text-base font-medium ${
                   isActiveLink(link)
-                    ? 'bg-white/10 text-white'
-                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                    ? 'bg-emerald-50 dark:bg-white/10 text-emerald-700 dark:text-white'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {link.name}
@@ -302,7 +305,7 @@ export default function Navbar() {
             ))}
           </div>
           {!user && (
-            <div className="border-t border-white/10 pb-3 pt-4 px-5 flex flex-col space-y-3">
+            <div className="border-t border-slate-900/10 dark:border-white/10 pb-3 pt-4 px-5 flex flex-col space-y-3">
               <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="btn-secondary w-full text-center">
                 Log in
               </Link>

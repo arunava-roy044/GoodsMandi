@@ -79,7 +79,7 @@ export const PROHIBITED_KEYWORDS = [
 ];
 
 // Category tag style. One neutral style for every category keeps the cards calm.
-export const CATEGORY_TAG = 'bg-slate-900 text-slate-300';
+export const CATEGORY_TAG = 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300';
 
 export const CATEGORY_COLORS: Record<ListingCategory, string> = {
   'Books & Study Material': CATEGORY_TAG,

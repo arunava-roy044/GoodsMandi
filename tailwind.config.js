@@ -1,6 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: 'class',
   content: [
+    './src/lib/**/*.{js,ts,jsx,tsx}',
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
@@ -40,14 +42,14 @@ module.exports = {
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'hero-gradient': 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%)',
-        'card-gradient': 'linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%)',
+        'hero-gradient': 'linear-gradient(135deg, #f8fafc 0%, #ecfdf5 50%, #f8fafc 100%)',
+        'card-gradient': 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
         'accent-gradient': 'linear-gradient(135deg, #10b981 0%, #14b8a6 50%, #06b6d4 100%)',
       },
       boxShadow: {
-        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.36)',
-        'glass-sm': '0 4px 16px 0 rgba(0, 0, 0, 0.24)',
-        'glow': '0 0 20px rgba(16, 185, 129, 0.3)',
+        'glass': '0 10px 30px -8px rgba(15, 23, 42, 0.18)',
+        'glass-sm': '0 4px 14px -4px rgba(15, 23, 42, 0.14)',
+        'glow': '0 0 16px rgba(16, 185, 129, 0.35)',
         'glow-lg': '0 0 40px rgba(16, 185, 129, 0.2)',
       },
       animation: {

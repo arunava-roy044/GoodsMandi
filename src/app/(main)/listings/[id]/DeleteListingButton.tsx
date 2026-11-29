@@ -31,7 +31,7 @@ export default function DeleteListingButton({ listingId }: { listingId: string }
   if (showConfirm) {
     return (
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm text-slate-300">Remove this listing?</span>
+        <span className="text-sm text-slate-700 dark:text-slate-300">Remove this listing?</span>
         <button type="button" onClick={handleDelete} disabled={loading} className="btn-danger px-3 py-1.5 text-sm">
           {loading ? 'Removing...' : 'Yes, remove'}
         </button>
@@ -46,7 +46,7 @@ export default function DeleteListingButton({ listingId }: { listingId: string }
     <button
       type="button"
       onClick={() => setShowConfirm(true)}
-      className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-sm font-medium text-red-300 hover:bg-red-500/20"
+      className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-sm font-medium text-red-700 dark:text-red-300 hover:bg-red-500/20"
     >
       Remove listing
     </button>

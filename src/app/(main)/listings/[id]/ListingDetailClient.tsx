@@ -113,7 +113,7 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
 
   return (
     <div>
-      <Link href={isSeller ? '/listings/my' : '/listings'} className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors mb-5">
+      <Link href={isSeller ? '/listings/my' : '/listings'} className="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors mb-5">
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
         </svg>
@@ -122,7 +122,7 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
 
       {isSeller && (
         <div className="mb-6 flex flex-col gap-3 rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-4 sm:flex-row sm:items-center sm:justify-between">
-          <span className="font-medium text-emerald-300">This is your listing</span>
+          <span className="font-medium text-emerald-700 dark:text-emerald-300">This is your listing</span>
           {isActive && <DeleteListingButton listingId={listing.id} />}
         </div>
       )}
@@ -130,12 +130,12 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Photos */}
         <div className="lg:col-span-2 space-y-3">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-slate-800 bg-slate-900">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
             {mainPhoto ? (
-              <Image src={mainPhoto} alt={listing.title} fill className="object-contain bg-black/40" sizes="(max-width: 1024px) 100vw, 66vw" priority />
+              <Image src={mainPhoto} alt={listing.title} fill className="object-contain bg-slate-100 dark:bg-black/40" sizes="(max-width: 1024px) 100vw, 66vw" priority />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center">
-                <svg className="w-20 h-20 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <svg className="w-20 h-20 text-slate-400 dark:text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
               </div>
@@ -146,7 +146,7 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
                 <button
                   type="button"
                   onClick={() => setPhotoIndex((i) => (i - 1 + photos.length) % photos.length)}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white hover:bg-black/80"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 dark:bg-black/60 p-2 text-white hover:bg-black/70 dark:hover:bg-black/80"
                   aria-label="Previous photo"
                 >
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
@@ -154,20 +154,20 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
                 <button
                   type="button"
                   onClick={() => setPhotoIndex((i) => (i + 1) % photos.length)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white hover:bg-black/80"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 dark:bg-black/60 p-2 text-white hover:bg-black/70 dark:hover:bg-black/80"
                   aria-label="Next photo"
                 >
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
                 </button>
-                <span className="absolute bottom-2 right-2 rounded bg-black/60 px-2 py-0.5 text-xs text-white">
+                <span className="absolute bottom-2 right-2 rounded bg-black/50 dark:bg-black/60 px-2 py-0.5 text-xs text-white">
                   {photoIndex + 1} / {photos.length}
                 </span>
               </>
             )}
 
             {(isSold || isRemoved) && (
-              <div className="absolute inset-0 flex items-center justify-center bg-black/60">
-                <span className="rounded-md border border-slate-700 bg-slate-900 px-5 py-2 text-lg font-semibold text-white">
+              <div className="absolute inset-0 flex items-center justify-center bg-slate-900/40 dark:bg-black/60">
+                <span className="rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-2 text-lg font-semibold text-slate-900 dark:text-white">
                   {isSold ? 'Sold' : listing.removed_reason === 'expired' ? 'Expired' : 'Removed'}
                 </span>
               </div>
@@ -185,7 +185,7 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
                   aria-label={`Show photo ${idx + 1}`}
                   aria-pressed={idx === photoIndex}
                   className={`relative aspect-square overflow-hidden rounded-md border-2 ${
-                    idx === photoIndex ? 'border-emerald-500' : 'border-transparent hover:border-slate-500'
+                    idx === photoIndex ? 'border-emerald-500' : 'border-transparent hover:border-slate-400 dark:hover:border-slate-500'
                   }`}
                 >
                   <Image src={photo} alt="" fill className="object-cover" sizes="20vw" />
@@ -199,13 +199,13 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
         <div className="space-y-5">
           <div className="glass-card p-5 sm:p-6">
             <div className="flex flex-wrap gap-2 mb-4">
-              <span className={`px-2 py-0.5 rounded text-xs font-medium border border-slate-700 ${categoryColor}`}>{listing.category}</span>
-              <span className="px-2 py-0.5 rounded text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700">{listing.product_age}</span>
+              <span className={`px-2 py-0.5 rounded text-xs font-medium border border-slate-300 dark:border-slate-700 ${categoryColor}`}>{listing.category}</span>
+              <span className="px-2 py-0.5 rounded text-xs font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">{listing.product_age}</span>
             </div>
 
-            <h1 className="text-2xl font-semibold text-white mb-1 break-words">{listing.title}</h1>
-            <div className="text-sm text-slate-400 mb-5">Listed {timeAgo(listing.created_at)}</div>
-            <div className="text-3xl font-semibold text-white mb-5">{formatPrice(Number(listing.asking_price))}</div>
+            <h1 className="text-2xl font-semibold text-slate-900 dark:text-white mb-1 break-words">{listing.title}</h1>
+            <div className="text-sm text-slate-600 dark:text-slate-400 mb-5">Listed {timeAgo(listing.created_at)}</div>
+            <div className="text-3xl font-semibold text-slate-900 dark:text-white mb-5">{formatPrice(Number(listing.asking_price))}</div>
 
             {/* Buyer actions */}
             {isActive && !isSeller && currentUserId && (
@@ -224,8 +224,8 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
             )}
 
             {isRemoved && (
-              <div className="rounded-lg border border-slate-700 bg-slate-800/50 p-4 text-center">
-                <p className="text-slate-300">{removedMessage[listing.removed_reason ?? 'seller']}</p>
+              <div className="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4 text-center">
+                <p className="text-slate-700 dark:text-slate-300">{removedMessage[listing.removed_reason ?? 'seller']}</p>
                 {isSeller && listing.removed_reason === 'expired' && (
                   <button type="button" onClick={handleRenew} disabled={renewing} className="btn-primary mt-4 text-sm">
                     {renewing ? 'Renewing...' : 'Renew listing'}
@@ -235,9 +235,9 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
             )}
 
             {isSold && (
-              <div className="rounded-lg border border-slate-700 bg-slate-800/50 p-4 text-center">
-                <p className="text-slate-300">
-                  {isBuyer ? 'You bought this item.' : <>Sold to <span className="font-semibold text-white">{listing.winner?.name || 'a buyer'}</span></>}
+              <div className="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4 text-center">
+                <p className="text-slate-700 dark:text-slate-300">
+                  {isBuyer ? 'You bought this item.' : <>Sold to <span className="font-semibold text-slate-900 dark:text-white">{listing.winner?.name || 'a buyer'}</span></>}
                 </p>
                 {(isBuyer || isSeller) && listing.selected_bidder_id && (
                   <div className="mt-4 flex flex-wrap justify-center gap-2">
@@ -249,7 +249,7 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
                         Rate {ratedUserName}
                       </button>
                     )}
-                    {canRate && alreadyRated && <span className="self-center text-sm text-slate-400">You rated this trade</span>}
+                    {canRate && alreadyRated && <span className="self-center text-sm text-slate-600 dark:text-slate-400">You rated this trade</span>}
                   </div>
                 )}
               </div>
@@ -258,21 +258,21 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
 
           {!isSeller && listing.seller && (
             <div className="glass-card p-5 sm:p-6">
-              <h3 className="text-sm font-medium text-slate-400 mb-4">Seller</h3>
+              <h3 className="text-sm font-medium text-slate-600 dark:text-slate-400 mb-4">Seller</h3>
               <Link href={`/profile/${listing.seller.id}`} className="flex items-center gap-4 group">
-                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-slate-700 bg-slate-700">
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-slate-300 dark:border-slate-700 bg-slate-200 dark:bg-slate-700">
                   {listing.seller.profile_photo_url ? (
                     <Image src={listing.seller.profile_photo_url} alt={sellerName} fill className="object-cover" sizes="56px" />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center text-xl font-bold text-white">{sellerName.charAt(0).toUpperCase()}</div>
+                    <div className="flex h-full w-full items-center justify-center text-xl font-bold text-slate-900 dark:text-white">{sellerName.charAt(0).toUpperCase()}</div>
                   )}
                 </div>
                 <div className="min-w-0">
-                  <div className="truncate text-lg font-semibold text-white group-hover:underline">{sellerName}</div>
+                  <div className="truncate text-lg font-semibold text-slate-900 dark:text-white group-hover:underline">{sellerName}</div>
                   <div className="mt-1 flex items-center gap-2 text-sm">
-                    {sellerRating > 0 ? <span className="text-amber-400">★ {sellerRating.toFixed(1)}</span> : <span className="text-slate-500">No ratings yet</span>}
-                    <span className="text-slate-600">·</span>
-                    <span className="text-slate-400">{listing.seller.total_items_sold ?? 0} sold</span>
+                    {sellerRating > 0 ? <span className="text-amber-600 dark:text-amber-400">★ {sellerRating.toFixed(1)}</span> : <span className="text-slate-500">No ratings yet</span>}
+                    <span className="text-slate-400 dark:text-slate-600">·</span>
+                    <span className="text-slate-600 dark:text-slate-400">{listing.seller.total_items_sold ?? 0} sold</span>
                   </div>
                 </div>
               </Link>
@@ -281,13 +281,13 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
 
           {listing.description && (
             <div className="glass-card p-5 sm:p-6">
-              <h3 className="text-sm font-medium text-slate-400 mb-3">Description</h3>
-              <p className="whitespace-pre-line break-words leading-relaxed text-slate-300">{listing.description}</p>
+              <h3 className="text-sm font-medium text-slate-600 dark:text-slate-400 mb-3">Description</h3>
+              <p className="whitespace-pre-line break-words leading-relaxed text-slate-700 dark:text-slate-300">{listing.description}</p>
             </div>
           )}
 
           {!isSeller && currentUserId && (
-            <button type="button" onClick={() => setReportOpen(true)} className="text-sm text-slate-500 hover:text-red-400">
+            <button type="button" onClick={() => setReportOpen(true)} className="text-sm text-slate-500 hover:text-red-600 dark:hover:text-red-400">
               Report this listing
             </button>
           )}

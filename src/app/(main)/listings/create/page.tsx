@@ -37,8 +37,8 @@ function findFlaggedWords(text: string): string[] {
 function chipClass(active: boolean) {
   return `px-3 py-2 rounded-md border text-sm text-left transition-colors ${
     active
-      ? 'border-brand-500 bg-brand-500/10 text-white'
-      : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-500 hover:text-white'
+      ? 'border-brand-500 bg-brand-500/10 text-slate-900 dark:text-white'
+      : 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500 hover:text-slate-900 dark:hover:text-white'
   }`;
 }
 
@@ -164,19 +164,19 @@ export default function CreateListingPage() {
   return (
     <div ref={topRef} className="max-w-2xl mx-auto scroll-mt-24">
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold text-white mb-1">Sell an item</h1>
-        <p className="text-sm text-slate-400">Takes about a minute. Buyers on campus will send you offers.</p>
+        <h1 className="text-2xl font-semibold text-slate-900 dark:text-white mb-1">Sell an item</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-400">Takes about a minute. Buyers on campus will send you offers.</p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="glass-card p-5 sm:p-6 space-y-7">
         {error && (
-          <div role="alert" className="rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+          <div role="alert" className="rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300">
             {error}
           </div>
         )}
 
         {showFlagWarning && (
-          <div role="alert" className="rounded-md border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+          <div role="alert" className="rounded-md border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
             Your listing mentions <strong>{flaggedWords.join(', ')}</strong>, which may break the{' '}
             <Link href="/terms" className="underline">community rules</Link>. Edit it, or press Publish again to post it
             anyway. It may be reviewed or removed.
@@ -186,7 +186,7 @@ export default function CreateListingPage() {
         <fieldset disabled={loading} className="space-y-7">
           {/* Photos */}
           <section className="space-y-2">
-            <h2 className="text-sm font-medium text-slate-200">Photos</h2>
+            <h2 className="text-sm font-medium text-slate-800 dark:text-slate-200">Photos</h2>
             <p className="text-xs text-slate-500 -mt-1">The first photo is the cover. Clear, well-lit photos sell faster.</p>
             <PhotoUpload photos={photos} onChange={setPhotos} disabled={loading} />
           </section>
@@ -194,7 +194,7 @@ export default function CreateListingPage() {
           {/* Title */}
           <section className="space-y-2">
             <div className="flex items-baseline justify-between">
-              <label htmlFor="title" className="text-sm font-medium text-slate-200">Title</label>
+              <label htmlFor="title" className="text-sm font-medium text-slate-800 dark:text-slate-200">Title</label>
               <span className="text-xs text-slate-500">{title.length}/{TITLE_MAX}</span>
             </div>
             <input
@@ -210,7 +210,7 @@ export default function CreateListingPage() {
 
           {/* Category */}
           <section className="space-y-2">
-            <h2 id="category-label" className="text-sm font-medium text-slate-200">Category</h2>
+            <h2 id="category-label" className="text-sm font-medium text-slate-800 dark:text-slate-200">Category</h2>
             <div role="radiogroup" aria-labelledby="category-label" className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {[...LISTING_CATEGORIES, CATEGORY_OTHER].map((cat) => (
                 <button
@@ -246,9 +246,9 @@ export default function CreateListingPage() {
 
           {/* Price */}
           <section className="space-y-2">
-            <label htmlFor="price" className="text-sm font-medium text-slate-200">Price</label>
+            <label htmlFor="price" className="text-sm font-medium text-slate-800 dark:text-slate-200">Price</label>
             <div className="relative sm:w-56">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">₹</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400">₹</span>
               <input
                 id="price"
                 type="text"
@@ -270,7 +270,7 @@ export default function CreateListingPage() {
 
           {/* Age */}
           <section className="space-y-2">
-            <h2 id="age-label" className="text-sm font-medium text-slate-200">How old is it?</h2>
+            <h2 id="age-label" className="text-sm font-medium text-slate-800 dark:text-slate-200">How old is it?</h2>
             <div role="radiogroup" aria-labelledby="age-label" className="flex flex-wrap gap-2">
               {[...PRODUCT_AGE_BRACKETS, PRODUCT_AGE_OTHER].map((age) => (
                 <button
@@ -302,7 +302,7 @@ export default function CreateListingPage() {
           {/* Description */}
           <section className="space-y-2">
             <div className="flex items-baseline justify-between">
-              <label htmlFor="description" className="text-sm font-medium text-slate-200">
+              <label htmlFor="description" className="text-sm font-medium text-slate-800 dark:text-slate-200">
                 Short description <span className="font-normal text-slate-500">(optional)</span>
               </label>
               <span className="text-xs text-slate-500">{description.length}/{DESCRIPTION_MAX}</span>
@@ -319,8 +319,8 @@ export default function CreateListingPage() {
           </section>
         </fieldset>
 
-        <div className="pt-5 border-t border-slate-800 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3">
-          {loading && <span className="text-sm text-slate-400 sm:mr-auto" aria-live="polite">{status}</span>}
+        <div className="pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3">
+          {loading && <span className="text-sm text-slate-600 dark:text-slate-400 sm:mr-auto" aria-live="polite">{status}</span>}
           <Link href="/listings" className={`btn-ghost text-center ${loading ? 'pointer-events-none opacity-50' : ''}`}>
             Cancel
           </Link>

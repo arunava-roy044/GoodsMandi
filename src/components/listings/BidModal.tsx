@@ -156,7 +156,7 @@ export default function BidModal({ listing, isOpen, onClose }: BidModalProps) {
       type="button"
       onClick={handleWithdraw}
       disabled={loading}
-      className="w-full text-center text-sm text-slate-400 hover:text-red-400"
+      className="w-full text-center text-sm text-slate-600 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400"
     >
       Withdraw my offer
     </button>
@@ -166,12 +166,12 @@ export default function BidModal({ listing, isOpen, onClose }: BidModalProps) {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="offer-title">
-      <div className="absolute inset-0 bg-black/70" onClick={() => !loading && onClose()} aria-hidden="true" />
-      <div className="relative w-full max-w-md rounded-lg border border-slate-700 bg-slate-900 p-6 shadow-2xl">
-        <h2 id="offer-title" className="text-lg font-semibold text-white mb-1">
+      <div className="absolute inset-0 bg-slate-900/50 dark:bg-black/70" onClick={() => !loading && onClose()} aria-hidden="true" />
+      <div className="relative w-full max-w-md rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-2xl">
+        <h2 id="offer-title" className="text-lg font-semibold text-slate-900 dark:text-white mb-1">
           {existingBid ? 'Change your offer' : 'Make an offer'}
         </h2>
-        <p className="text-sm text-slate-400 mb-5 truncate">{listing.title}</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mb-5 truncate">{listing.title}</p>
 
         {checkingBid ? (
           <div className="space-y-3" aria-busy="true">
@@ -180,12 +180,12 @@ export default function BidModal({ listing, isOpen, onClose }: BidModalProps) {
           </div>
         ) : isLocked || isMaxedOut ? (
           <div className="space-y-4">
-            <div className="rounded-md border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+            <div className="rounded-md border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
               {isLocked
                 ? `The seller has already responded to your offer of ${formatPrice(Number(existingBid?.bid_amount))}.`
                 : `You've changed your offer ${MAX_BID_ATTEMPTS} times, which is the limit. Your offer of ${formatPrice(Number(existingBid?.bid_amount))} stands.`}
             </div>
-            {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
+            {error && <p className="text-sm text-red-600 dark:text-red-400" role="alert">{error}</p>}
             <button type="button" onClick={onClose} className="btn-secondary w-full" disabled={loading}>
               Close
             </button>
@@ -194,11 +194,11 @@ export default function BidModal({ listing, isOpen, onClose }: BidModalProps) {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="offer-amount" className="block text-sm font-medium text-slate-200 mb-2">
+              <label htmlFor="offer-amount" className="block text-sm font-medium text-slate-800 dark:text-slate-200 mb-2">
                 {existingBid ? 'New amount' : 'Your offer'}
               </label>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">₹</span>
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400">₹</span>
                 <input
                   id="offer-amount"
                   type="text"
@@ -213,8 +213,8 @@ export default function BidModal({ listing, isOpen, onClose }: BidModalProps) {
                 />
               </div>
               <div className="mt-2 flex justify-between text-xs">
-                <span className="text-slate-400">Price {formatPrice(askingPrice)}</span>
-                <span className="text-brand-400">Lowest offer {formatPrice(minBid)}</span>
+                <span className="text-slate-600 dark:text-slate-400">Price {formatPrice(askingPrice)}</span>
+                <span className="text-brand-600 dark:text-brand-400">Lowest offer {formatPrice(minBid)}</span>
               </div>
             </div>
 
@@ -224,7 +224,7 @@ export default function BidModal({ listing, isOpen, onClose }: BidModalProps) {
                 : `You can change your offer up to ${MAX_BID_ATTEMPTS - 1} times after sending it.`}
             </p>
 
-            {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
+            {error && <p className="text-sm text-red-600 dark:text-red-400" role="alert">{error}</p>}
 
             <div className="flex gap-3">
               <button type="button" onClick={onClose} className="btn-secondary flex-1" disabled={loading}>

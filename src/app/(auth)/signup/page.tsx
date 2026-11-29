@@ -108,11 +108,11 @@ export default function SignupPage() {
 
   return (
     <div className="glass-card p-8 rounded-lg w-full">
-      <h2 className="text-2xl font-semibold text-white mb-6">Create an account</h2>
+      <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-6">Create an account</h2>
       
       <form onSubmit={handleSignup} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1">Full Name</label>
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
           <input
             type="text"
             value={fullName}
@@ -125,7 +125,7 @@ export default function SignupPage() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1">College Email</label>
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">College Email</label>
           <input
             type="email"
             value={email}
@@ -137,7 +137,7 @@ export default function SignupPage() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1">Password</label>
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
           <div className="relative">
             <input
               type={showPassword ? 'text' : 'password'}
@@ -151,7 +151,7 @@ export default function SignupPage() {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
               tabIndex={-1}
             >
               {showPassword ? (
@@ -170,20 +170,20 @@ export default function SignupPage() {
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">Year of Study</label>
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Year of Study</label>
             <select
               value={yearOfStudy}
               onChange={(e) => setYearOfStudy(e.target.value)}
-              className="input-field w-full appearance-none bg-surface-900 bg-slate-900 text-slate-200 border-white/10"
+              className="input-field w-full appearance-none bg-white dark:bg-surface-900 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-slate-900/10 dark:border-white/10"
               required
             >
               {[1, 2, 3, 4, 5].map(year => (
-                <option key={year} value={year} className="bg-slate-900 text-slate-200">Year {year}</option>
+                <option key={year} value={year} className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">Year {year}</option>
               ))}
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">Branch/Course</label>
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Branch/Course</label>
             <input
               type="text"
               value={branchCourse}
@@ -202,9 +202,9 @@ export default function SignupPage() {
               id="adult"
               checked={confirmedAdult}
               onChange={(e) => setConfirmedAdult(e.target.checked)}
-              className="mt-1 mr-2 rounded border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-slate-900"
+              className="mt-1 mr-2 rounded border-slate-300 dark:border-slate-700 text-emerald-600 dark:text-emerald-500 focus:ring-emerald-500 bg-white dark:bg-slate-900"
             />
-            <label htmlFor="adult" className="text-sm text-slate-400">
+            <label htmlFor="adult" className="text-sm text-slate-600 dark:text-slate-400">
               I am 18 years old or older.
             </label>
           </div>
@@ -214,10 +214,10 @@ export default function SignupPage() {
               id="terms"
               checked={acceptedTerms}
               onChange={(e) => setAcceptedTerms(e.target.checked)}
-              className="mt-1 mr-2 rounded border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-slate-900"
+              className="mt-1 mr-2 rounded border-slate-300 dark:border-slate-700 text-emerald-600 dark:text-emerald-500 focus:ring-emerald-500 bg-white dark:bg-slate-900"
             />
-            <label htmlFor="terms" className="text-sm text-slate-400">
-              I agree to the <Link href="/terms" target="_blank" className="text-emerald-400 hover:underline">Terms of Service</Link> and certify I am a currently enrolled student of the college.
+            <label htmlFor="terms" className="text-sm text-slate-600 dark:text-slate-400">
+              I agree to the <Link href="/terms" target="_blank" className="text-emerald-600 dark:text-emerald-400 hover:underline">Terms of Service</Link> and certify I am a currently enrolled student of the college.
             </label>
           </div>
           <div className="flex items-start">
@@ -226,10 +226,10 @@ export default function SignupPage() {
               id="privacy"
               checked={acceptedPrivacy}
               onChange={(e) => setAcceptedPrivacy(e.target.checked)}
-              className="mt-1 mr-2 rounded border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-slate-900"
+              className="mt-1 mr-2 rounded border-slate-300 dark:border-slate-700 text-emerald-600 dark:text-emerald-500 focus:ring-emerald-500 bg-white dark:bg-slate-900"
             />
-            <label htmlFor="privacy" className="text-sm text-slate-400">
-              I have read the <Link href="/privacy" target="_blank" className="text-emerald-400 hover:underline">Privacy Notice</Link> and I agree that GoodsMandi may use my name, college email, year, branch, photo, listings, offers, messages and ratings as it describes. I can withdraw this at any time by deleting my account.
+            <label htmlFor="privacy" className="text-sm text-slate-600 dark:text-slate-400">
+              I have read the <Link href="/privacy" target="_blank" className="text-emerald-600 dark:text-emerald-400 hover:underline">Privacy Notice</Link> and I agree that GoodsMandi may use my name, college email, year, branch, photo, listings, offers, messages and ratings as it describes. I can withdraw this at any time by deleting my account.
             </label>
           </div>
         </div>
@@ -245,9 +245,9 @@ export default function SignupPage() {
         </button>
       </form>
 
-      <div className="mt-6 text-center text-sm text-slate-400">
+      <div className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
         Already have an account?{' '}
-        <Link href="/login" className="text-emerald-400 hover:text-emerald-300 font-medium">
+        <Link href="/login" className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-medium">
           Log in
         </Link>
       </div>

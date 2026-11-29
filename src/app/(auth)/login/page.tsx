@@ -132,14 +132,14 @@ export default function LoginPage() {
   if (resetSent) {
     return (
       <div className="glass-card p-8 rounded-lg w-full text-center">
-        <div className="w-16 h-16 bg-emerald-500/20 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+        <div className="w-16 h-16 bg-emerald-500/20 text-emerald-600 dark:text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
           <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
           </svg>
         </div>
-        <h2 className="text-2xl font-semibold text-white mb-2">Check your email</h2>
-        <p className="text-slate-400 mb-6">
-          We&apos;ve sent a password reset link to <span className="text-white font-medium">{email}</span>.
+        <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-2">Check your email</h2>
+        <p className="text-slate-600 dark:text-slate-400 mb-6">
+          We&apos;ve sent a password reset link to <span className="text-slate-900 dark:text-white font-medium">{email}</span>.
         </p>
         <button
           onClick={() => { setResetSent(false); setResetMode(false) }}
@@ -155,12 +155,12 @@ export default function LoginPage() {
   if (resetMode) {
     return (
       <div className="glass-card p-8 rounded-lg w-full">
-        <h2 className="text-2xl font-semibold text-white mb-2">Reset your password</h2>
-        <p className="text-slate-400 text-sm mb-6">Enter your college email and we&apos;ll send you a reset link.</p>
+        <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-2">Reset your password</h2>
+        <p className="text-slate-600 dark:text-slate-400 text-sm mb-6">Enter your college email and we&apos;ll send you a reset link.</p>
         
         <form onSubmit={handleResetPassword} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
               College Email
             </label>
             <input
@@ -184,9 +184,9 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="mt-6 text-center text-sm text-slate-400">
+        <div className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
           Remember your password?{' '}
-          <button onClick={() => setResetMode(false)} className="text-emerald-400 hover:text-emerald-300 font-medium">
+          <button onClick={() => setResetMode(false)} className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-medium">
             Back to Login
           </button>
         </div>
@@ -197,11 +197,11 @@ export default function LoginPage() {
   // Normal login form
   return (
     <div className="glass-card p-8 rounded-lg w-full">
-      <h2 className="text-2xl font-semibold text-white mb-6">Log in</h2>
+      <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-6">Log in</h2>
       
       <form onSubmit={handleLogin} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1">
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             College Email
           </label>
           <input
@@ -216,7 +216,7 @@ export default function LoginPage() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1">
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Password
           </label>
           <div className="relative">
@@ -231,7 +231,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
               tabIndex={-1}
             >
               {showPassword ? (
@@ -250,7 +250,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => setResetMode(true)}
-              className="text-xs text-emerald-400 hover:text-emerald-300 font-medium"
+              className="text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-medium"
             >
               Forgot password?
             </button>
@@ -268,9 +268,9 @@ export default function LoginPage() {
         </button>
       </form>
 
-      <div className="mt-6 text-center text-sm text-slate-400">
+      <div className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
         Don&apos;t have an account?{' '}
-        <Link href="/signup" className="text-emerald-400 hover:text-emerald-300 font-medium">
+        <Link href="/signup" className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-medium">
           Sign up
         </Link>
       </div>

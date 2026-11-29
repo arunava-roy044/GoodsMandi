@@ -96,7 +96,7 @@ export function AutoRefresh({ renderedAt, everySeconds = 60 }: { renderedAt: str
           startTransition(() => router.refresh());
         }}
         disabled={pending}
-        className="rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-800 hover:text-slate-200 disabled:opacity-50"
+        className="rounded-md p-1 text-slate-600 dark:text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-200 disabled:opacity-50"
         aria-label="Update now"
         title="Update now"
       >

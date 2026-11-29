@@ -71,23 +71,23 @@ export default function ConsentCheck() {
   };
 
   return (
-    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="consent-title">
-      <div className="glass-card w-full max-w-lg p-6 text-sm text-slate-300 space-y-4">
-        <h2 id="consent-title" className="text-lg font-semibold text-white">We updated our Terms and Privacy Notice</h2>
+    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-900/50 dark:bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+      <div className="glass-card w-full max-w-lg p-6 text-sm text-slate-700 dark:text-slate-300 space-y-4">
+        <h2 id="consent-title" className="text-lg font-semibold text-slate-900 dark:text-white">We updated our Terms and Privacy Notice</h2>
         <p>
-          Please read the <Link href="/terms" target="_blank" className="text-emerald-400 hover:underline">Terms of Service</Link> and
-          the <Link href="/privacy" target="_blank" className="text-emerald-400 hover:underline">Privacy Notice</Link> and agree to keep using GoodsMandi.
+          Please read the <Link href="/terms" target="_blank" className="text-emerald-600 dark:text-emerald-400 hover:underline">Terms of Service</Link> and
+          the <Link href="/privacy" target="_blank" className="text-emerald-600 dark:text-emerald-400 hover:underline">Privacy Notice</Link> and agree to keep using GoodsMandi.
           If you don&apos;t agree, you can delete your account in Settings.
         </p>
         <label className="flex items-start gap-2">
-          <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} className="mt-1 rounded border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-slate-900" />
+          <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} className="mt-1 rounded border-slate-300 dark:border-slate-700 text-emerald-600 dark:text-emerald-500 focus:ring-emerald-500 bg-white dark:bg-slate-900" />
           <span>I am 18 years old or older.</span>
         </label>
         <label className="flex items-start gap-2">
-          <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 rounded border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-slate-900" />
+          <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 rounded border-slate-300 dark:border-slate-700 text-emerald-600 dark:text-emerald-500 focus:ring-emerald-500 bg-white dark:bg-slate-900" />
           <span>I agree to the Terms of Service and I have read the Privacy Notice and agree that GoodsMandi may use my data as it describes.</span>
         </label>
-        {error && <p role="alert" className="text-red-300">{error}</p>}
+        {error && <p role="alert" className="text-red-700 dark:text-red-300">{error}</p>}
         <div className="flex flex-wrap justify-end gap-2">
           <Link href="/profile/settings" className="btn-secondary">Go to Settings</Link>
           <button type="button" className="btn-primary" disabled={!adult || !agreed || saving} onClick={handleAgree}>

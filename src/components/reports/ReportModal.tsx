@@ -85,22 +85,22 @@ export default function ReportModal({ reportedUserId, reportedListingId, subject
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="report-title">
-      <div className="absolute inset-0 bg-black/70" onClick={() => !isSubmitting && close()} aria-hidden="true" />
-      <div className="relative w-full max-w-md rounded-lg border border-slate-700 bg-slate-900 p-6 shadow-2xl">
+      <div className="absolute inset-0 bg-slate-900/50 dark:bg-black/70" onClick={() => !isSubmitting && close()} aria-hidden="true" />
+      <div className="relative w-full max-w-md rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-2xl">
         {success ? (
           <div className="text-center py-4">
-            <h3 id="report-title" className="text-lg font-semibold text-white mb-2">Report sent</h3>
-            <p className="text-slate-400 mb-1">An admin will look at it soon.</p>
+            <h3 id="report-title" className="text-lg font-semibold text-slate-900 dark:text-white mb-2">Report sent</h3>
+            <p className="text-slate-600 dark:text-slate-400 mb-1">An admin will look at it soon.</p>
             <p className="text-xs text-slate-500 mb-6">False reports can lead to warnings on your own account.</p>
             <button type="button" onClick={close} className="btn-secondary w-full">Close</button>
           </div>
         ) : (
           <>
             <div className="flex items-center justify-between mb-5">
-              <h3 id="report-title" className="text-lg font-semibold text-white">
+              <h3 id="report-title" className="text-lg font-semibold text-slate-900 dark:text-white">
                 Report this {subject}
               </h3>
-              <button type="button" onClick={close} className="rounded p-1 text-slate-400 hover:text-white" aria-label="Close">
+              <button type="button" onClick={close} className="rounded p-1 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
               </button>
             </div>
@@ -108,7 +108,7 @@ export default function ReportModal({ reportedUserId, reportedListingId, subject
             <form onSubmit={handleSubmit} className="space-y-4">
               <fieldset disabled={isSubmitting} className="space-y-4">
                 <div className="space-y-2">
-                  <span className="text-sm font-medium text-slate-200">What&apos;s wrong?</span>
+                  <span className="text-sm font-medium text-slate-800 dark:text-slate-200">What&apos;s wrong?</span>
                   <div className="grid grid-cols-2 gap-2">
                     {REPORT_CATEGORIES.map((cat) => (
                       <button
@@ -118,8 +118,8 @@ export default function ReportModal({ reportedUserId, reportedListingId, subject
                         aria-pressed={category === cat}
                         className={`rounded-md border px-3 py-2 text-left text-sm transition-colors ${
                           category === cat
-                            ? 'border-red-500/60 bg-red-500/10 text-white'
-                            : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-500'
+                            ? 'border-red-500/60 bg-red-500/10 text-slate-900 dark:text-white'
+                            : 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500'
                         }`}
                       >
                         {cat}
@@ -129,7 +129,7 @@ export default function ReportModal({ reportedUserId, reportedListingId, subject
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="report-details" className="text-sm font-medium text-slate-200">Details</label>
+                  <label htmlFor="report-details" className="text-sm font-medium text-slate-800 dark:text-slate-200">Details</label>
                   <textarea
                     id="report-details"
                     value={description}
@@ -141,7 +141,7 @@ export default function ReportModal({ reportedUserId, reportedListingId, subject
                 </div>
               </fieldset>
 
-              {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
+              {error && <p className="text-sm text-red-600 dark:text-red-400" role="alert">{error}</p>}
 
               <div className="flex gap-3 pt-1">
                 <button type="button" onClick={close} className="btn-ghost flex-1" disabled={isSubmitting}>

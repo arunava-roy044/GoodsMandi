@@ -22,8 +22,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="max-w-6xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-slate-100">Admin</h1>
-        <p className="mt-1 text-slate-400">Run GoodsMandi: people, listings, reports and privacy requests.</p>
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">Admin</h1>
+        <p className="mt-1 text-slate-600 dark:text-slate-400">Run GoodsMandi: people, listings, reports and privacy requests.</p>
       </div>
       <AdminNav
         badges={{
