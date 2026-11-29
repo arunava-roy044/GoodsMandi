@@ -49,7 +49,7 @@ export default async function OtherUserProfilePage({ params }: { params: Promise
       <ProfileHeader profile={profile} activeListingCount={listings.length} />
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-white">For sale by {firstName}</h2>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-white">For sale by {firstName}</h2>
 
         {listings.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -59,7 +59,7 @@ export default async function OtherUserProfilePage({ params }: { params: Promise
           </div>
         ) : (
           <div className="glass-card px-4 py-10 text-center">
-            <p className="text-slate-400 mb-4">{firstName} has nothing for sale right now.</p>
+            <p className="text-slate-600 dark:text-slate-400 mb-4">{firstName} has nothing for sale right now.</p>
             <Link href="/listings" className="btn-secondary">Browse other listings</Link>
           </div>
         )}

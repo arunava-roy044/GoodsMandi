@@ -20,7 +20,7 @@ export default function AdminNav({ badges }: { badges: Badges }) {
 
   return (
     <nav aria-label="Admin sections" className="mb-8 -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-      <ul className="flex min-w-max gap-1 border-b border-slate-800">
+      <ul className="flex min-w-max gap-1 border-b border-slate-200 dark:border-slate-800">
         {tabs.map((tab) => {
           const active = tab.exact ? pathname === tab.href : pathname === tab.href || pathname.startsWith(tab.href + '/');
           return (
@@ -29,10 +29,10 @@ export default function AdminNav({ badges }: { badges: Badges }) {
                 href={tab.href}
                 aria-current={active ? 'page' : undefined}
                 className={`-mb-px inline-flex items-center gap-2 rounded-t-lg border-b-2 px-4 py-3 text-sm font-medium transition-colors ${
-                  active ? 'border-emerald-400 bg-emerald-500/5 text-white' : 'border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200'
+                  active ? 'border-emerald-500 dark:border-emerald-400 bg-emerald-50 dark:bg-emerald-500/5 text-slate-900 dark:text-white' : 'border-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/40 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
-                <span className={active ? 'text-emerald-400' : 'text-slate-500'}>{tab.icon}</span>
+                <span className={active ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500'}>{tab.icon}</span>
                 {tab.label}
                 {!!tab.badge && tab.badge > 0 && (
                   <span className="min-w-[1.25rem] rounded-full bg-rose-500 px-1.5 py-0.5 text-center text-xs font-bold leading-none text-white shadow-[0_0_10px_rgba(244,63,94,0.5)]">

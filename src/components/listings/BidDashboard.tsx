@@ -130,23 +130,23 @@ export default function BidDashboard({ listingId, askingPrice }: BidDashboardPro
 
   return (
     <section className="glass-card overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 p-5">
         <div>
-          <h2 className="text-lg font-semibold text-white">Offers</h2>
-          <p className="text-sm text-slate-400">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Offers</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             {hasWinner
               ? 'You accepted an offer. You can pick a backup buyer in case it falls through.'
               : 'Accept the offer you like. Chat with buyers first if you have questions.'}
           </p>
         </div>
         <div className="flex gap-2 text-sm">
-          <div className="rounded-md border border-slate-800 bg-slate-950/50 px-3 py-1.5">
-            <span className="block text-xs text-slate-400">Your price</span>
-            <span className="font-semibold text-white">{formatPrice(Number(askingPrice))}</span>
+          <div className="rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50 px-3 py-1.5">
+            <span className="block text-xs text-slate-600 dark:text-slate-400">Your price</span>
+            <span className="font-semibold text-slate-900 dark:text-white">{formatPrice(Number(askingPrice))}</span>
           </div>
-          <div className="rounded-md border border-slate-800 bg-slate-950/50 px-3 py-1.5">
-            <span className="block text-xs text-slate-400">Lowest allowed</span>
-            <span className="font-semibold text-brand-400">{formatPrice(minThreshold)}</span>
+          <div className="rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50 px-3 py-1.5">
+            <span className="block text-xs text-slate-600 dark:text-slate-400">Lowest allowed</span>
+            <span className="font-semibold text-brand-600 dark:text-brand-400">{formatPrice(minThreshold)}</span>
           </div>
         </div>
       </div>
@@ -158,20 +158,20 @@ export default function BidDashboard({ listingId, askingPrice }: BidDashboardPro
         </div>
       ) : loadError ? (
         <div className="p-8 text-center">
-          <p className="text-slate-400 mb-4">Couldn&apos;t load the offers.</p>
+          <p className="text-slate-600 dark:text-slate-400 mb-4">Couldn&apos;t load the offers.</p>
           <button type="button" onClick={() => { setLoading(true); loadBids(); }} className="btn-secondary">
             Try again
           </button>
         </div>
       ) : bids.length === 0 ? (
-        <div className="p-10 text-center text-slate-400">
+        <div className="p-10 text-center text-slate-600 dark:text-slate-400">
           No offers yet. You&apos;ll see them here as buyers send them.
         </div>
       ) : (
         <>
         {hasWinner && (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-slate-950/40 px-5 py-3 text-sm">
-            <span className="text-slate-400">Buyer didn&apos;t show up or backed out?</span>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 px-5 py-3 text-sm">
+            <span className="text-slate-600 dark:text-slate-400">Buyer didn&apos;t show up or backed out?</span>
             <div className="flex flex-wrap gap-2">
               {hasBackup && (
                 <button
@@ -194,7 +194,7 @@ export default function BidDashboard({ listingId, askingPrice }: BidDashboardPro
             </div>
           </div>
         )}
-        <ul className="divide-y divide-slate-800">
+        <ul className="divide-y divide-slate-200 dark:divide-slate-800">
           {bids.map((bid) => {
             const name = bid.bidder?.name ?? 'Student';
             const rating = Number(bid.bidder?.rating_avg ?? 0);
@@ -203,7 +203,7 @@ export default function BidDashboard({ listingId, askingPrice }: BidDashboardPro
             return (
               <li key={bid.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                 <Link href={`/profile/${bid.bidder_id}`} className="flex min-w-0 items-center gap-3 group">
-                  <span className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-slate-700 flex items-center justify-center text-sm font-semibold text-white">
+                  <span className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-sm font-semibold text-slate-900 dark:text-white">
                     {bid.bidder?.profile_photo_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={bid.bidder.profile_photo_url} alt="" className="h-full w-full object-cover" />
@@ -212,7 +212,7 @@ export default function BidDashboard({ listingId, askingPrice }: BidDashboardPro
                     )}
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate font-medium text-slate-100 group-hover:underline">{name}</span>
+                    <span className="block truncate font-medium text-slate-900 dark:text-slate-100 group-hover:underline">{name}</span>
                     <span className="block text-xs text-slate-500">
                       {rating > 0 ? `★ ${rating.toFixed(1)} · ` : ''}
                       {timeAgo(bid.created_at)}
@@ -222,7 +222,7 @@ export default function BidDashboard({ listingId, askingPrice }: BidDashboardPro
                 </Link>
 
                 <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-                  <span className="mr-1 text-lg font-semibold text-white">{formatPrice(Number(bid.bid_amount))}</span>
+                  <span className="mr-1 text-lg font-semibold text-slate-900 dark:text-white">{formatPrice(Number(bid.bid_amount))}</span>
                   <span className={badge.className}>{badge.label}</span>
                   <Link href={`/chat/${listingId}/${bid.bidder_id}`} className="btn-secondary px-3 py-1.5 text-sm">
                     Chat

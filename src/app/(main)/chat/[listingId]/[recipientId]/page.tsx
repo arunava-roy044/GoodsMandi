@@ -318,8 +318,8 @@ export default function ChatThreadPage() {
   return (
     <div className="flex h-full flex-col overflow-hidden glass-card">
       {/* Header */}
-      <div className="flex items-center gap-3 border-b border-slate-800 px-3 py-2.5 sm:px-4">
-        <Link href="/chat" className="rounded-md p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden" aria-label="Back to messages">
+      <div className="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 px-3 py-2.5 sm:px-4">
+        <Link href="/chat" className="rounded-md p-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white lg:hidden" aria-label="Back to messages">
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
@@ -333,7 +333,7 @@ export default function ChatThreadPage() {
           <Link href={`/profile/${recipientId}`} className="group flex min-w-0 flex-1 items-center gap-3">
             <Avatar name={displayName} photo={recipientPhoto} />
             <span className="min-w-0">
-              <span className="block truncate font-medium text-white group-hover:underline">{displayName}</span>
+              <span className="block truncate font-medium text-slate-900 dark:text-white group-hover:underline">{displayName}</span>
               <span className="block truncate text-xs text-slate-500">
                 {listing ? (iAmSeller ? 'Interested in your item' : 'Seller') : 'View profile'}
               </span>
@@ -343,7 +343,7 @@ export default function ChatThreadPage() {
         <button
           type="button"
           onClick={() => setIsReportModalOpen(true)}
-          className="rounded-md px-2.5 py-1.5 text-sm text-slate-400 hover:bg-slate-800 hover:text-red-400"
+          className="rounded-md px-2.5 py-1.5 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-red-600 dark:hover:text-red-400"
         >
           Report
         </button>
@@ -354,17 +354,17 @@ export default function ChatThreadPage() {
         listing ? (
           <Link
             href={`/listings/${listingId}`}
-            className="flex items-center gap-3 border-b border-slate-800 bg-slate-950/40 px-3 py-2 transition-colors hover:bg-slate-800/40 sm:px-4"
+            className="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 px-3 py-2 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800/40 sm:px-4"
           >
-            <span className="h-11 w-11 shrink-0 overflow-hidden rounded-md border border-slate-700 bg-slate-800">
+            <span className="h-11 w-11 shrink-0 overflow-hidden rounded-md border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
               {listingPhoto && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={listingPhoto} alt="" className="h-full w-full object-cover" />
               )}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-medium text-slate-100">{listing.title}</span>
-              <span className="block text-sm text-brand-400">{formatPrice(Number(listing.asking_price))}</span>
+              <span className="block truncate text-sm font-medium text-slate-900 dark:text-slate-100">{listing.title}</span>
+              <span className="block text-sm text-brand-600 dark:text-brand-400">{formatPrice(Number(listing.asking_price))}</span>
             </span>
             {listing.status === 'active' ? (
               <span className="badge-success shrink-0">Available</span>
@@ -378,21 +378,21 @@ export default function ChatThreadPage() {
             </svg>
           </Link>
         ) : (
-          <div className="border-b border-slate-800 bg-slate-950/40 px-4 py-2.5 text-sm text-slate-500">
+          <div className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 px-4 py-2.5 text-sm text-slate-500">
             This listing is no longer available.
           </div>
         )
       )}
 
       {/* Messages */}
-      <div ref={scrollRef} className="relative flex-1 overflow-y-auto bg-slate-950/40 px-3 py-4 sm:px-4">
+      <div ref={scrollRef} className="relative flex-1 overflow-y-auto bg-slate-50 dark:bg-slate-950/40 px-3 py-4 sm:px-4">
         {showSafety && !loading && !loadError && (
-          <div className="mb-4 flex items-start gap-2.5 rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-2.5 text-sm text-amber-200/90">
-            <svg className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <div className="mb-4 flex items-start gap-2.5 rounded-lg border border-amber-500/20 bg-amber-50 dark:bg-amber-500/5 px-3 py-2.5 text-sm text-amber-800 dark:text-amber-200/90">
+            <svg className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3l8 4v5c0 4.5-3.4 8.4-8 9-4.6-.6-8-4.5-8-9V7l8-4z" />
             </svg>
             <p className="flex-1">Meet in a public spot on campus and check the item before you pay. Never pay in advance.</p>
-            <button type="button" onClick={dismissSafety} className="shrink-0 rounded p-0.5 text-amber-300/70 hover:text-amber-200" aria-label="Dismiss safety tip">
+            <button type="button" onClick={dismissSafety} className="shrink-0 rounded p-0.5 text-amber-700/80 dark:text-amber-300/70 hover:text-amber-800 dark:hover:text-amber-200" aria-label="Dismiss safety tip">
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -407,11 +407,11 @@ export default function ChatThreadPage() {
             <div className="skeleton h-9 w-1/3" />
           </div>
         ) : loadError ? (
-          <div className="h-full flex items-center justify-center text-center text-slate-400 px-6">{loadError}</div>
+          <div className="h-full flex items-center justify-center text-center text-slate-600 dark:text-slate-400 px-6">{loadError}</div>
         ) : messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center px-6 text-center">
             <Avatar name={displayName} photo={recipientPhoto} size="lg" />
-            <p className="mt-3 text-slate-200">Say hi to {displayName}</p>
+            <p className="mt-3 text-slate-800 dark:text-slate-200">Say hi to {displayName}</p>
             <p className="mt-1 text-sm text-slate-500">Agree on a price, then a time and a place on campus to meet.</p>
           </div>
         ) : (
@@ -434,13 +434,13 @@ export default function ChatThreadPage() {
               <Fragment key={msg.id}>
                 {newDay && (
                   <div className="flex justify-center py-2">
-                    <span className="rounded-full bg-slate-800 px-3 py-0.5 text-xs text-slate-400">{dayLabel(msg.created_at)}</span>
+                    <span className="rounded-full border border-slate-200 dark:border-transparent bg-white dark:bg-slate-800 px-3 py-0.5 text-xs text-slate-600 dark:text-slate-400">{dayLabel(msg.created_at)}</span>
                   </div>
                 )}
                 {showDivider && (
                   <div ref={dividerRef} className="my-3 flex items-center gap-3" role="separator">
                     <span className="h-px flex-1 bg-brand-500/30" />
-                    <span className="text-xs font-medium text-brand-400">New messages</span>
+                    <span className="text-xs font-medium text-brand-600 dark:text-brand-400">New messages</span>
                     <span className="h-px flex-1 bg-brand-500/30" />
                   </div>
                 )}
@@ -455,17 +455,17 @@ export default function ChatThreadPage() {
                       className={`${corners} px-3.5 py-2 shadow-sm ${
                         isMe
                           ? msg.state === 'failed'
-                            ? 'border border-red-500/40 bg-red-900/40 text-red-100'
-                            : 'bg-brand-700 text-white'
-                          : 'bg-slate-800 text-slate-100'
+                            ? 'border border-red-500/40 bg-red-50 dark:bg-red-900/40 text-red-800 dark:text-red-100'
+                            : 'bg-brand-600 dark:bg-brand-700 text-white shadow-sm'
+                          : 'border border-slate-200 dark:border-transparent bg-white text-slate-900 dark:bg-slate-800 shadow-sm dark:text-slate-100'
                       } ${msg.state === 'pending' ? 'opacity-70' : ''}`}
                     >
                       <p className="whitespace-pre-wrap break-words text-[15px] leading-snug">{msg.message_text}</p>
-                      <p className={`mt-0.5 flex items-center justify-end gap-1 text-[11px] ${isMe ? 'text-brand-100/70' : 'text-slate-400'}`}>
+                      <p className={`mt-0.5 flex items-center justify-end gap-1 text-[11px] ${isMe ? 'text-brand-100/70' : 'text-slate-600 dark:text-slate-400'}`}>
                         {msg.state === 'pending' ? (
                           'Sending...'
                         ) : msg.state === 'failed' ? (
-                          <span className="text-red-300">Not sent</span>
+                          <span className="text-red-700 dark:text-red-300">Not sent</span>
                         ) : (
                           <>
                             {messageTime(msg.created_at)}
@@ -476,10 +476,10 @@ export default function ChatThreadPage() {
                     </div>
                     {msg.state === 'failed' && (
                       <div className="mt-1 flex gap-3 text-xs">
-                        <button type="button" onClick={() => retry(msg)} className="font-medium text-brand-400 hover:text-brand-300">
+                        <button type="button" onClick={() => retry(msg)} className="font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
                           Retry
                         </button>
-                        <button type="button" onClick={() => discard(msg)} className="text-slate-500 hover:text-slate-300">
+                        <button type="button" onClick={() => discard(msg)} className="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
                           Delete
                         </button>
                       </div>
@@ -493,8 +493,8 @@ export default function ChatThreadPage() {
       </div>
 
       {/* Composer */}
-      <div className="border-t border-slate-800 px-3 py-3 sm:px-4">
-        {sendError && <p className="mb-2 text-sm text-red-400" role="alert">{sendError}</p>}
+      <div className="border-t border-slate-200 dark:border-slate-800 px-3 py-3 sm:px-4">
+        {sendError && <p className="mb-2 text-sm text-red-600 dark:text-red-400" role="alert">{sendError}</p>}
         {showQuickReplies && (
           <div className="no-scrollbar -mx-1 mb-2 flex gap-2 overflow-x-auto px-1 pb-0.5" aria-label="Quick replies">
             {quickReplies.map((reply) => (
@@ -505,7 +505,7 @@ export default function ChatThreadPage() {
                   setNewMessage(reply);
                   inputRef.current?.focus();
                 }}
-                className="shrink-0 rounded-full border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 transition-colors hover:border-brand-500/60 hover:text-white"
+                className="shrink-0 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-slate-800 dark:text-slate-200 transition-colors hover:border-brand-500/60 hover:text-slate-900 dark:hover:text-white"
               >
                 {reply}
               </button>

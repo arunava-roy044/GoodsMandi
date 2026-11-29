@@ -63,31 +63,31 @@ export function CheckEmailScreen({ email, intro, onBack, backLabel, initialCoold
 
   return (
     <div className="glass-card p-8 rounded-lg w-full">
-      <div className="w-16 h-16 bg-emerald-500/20 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+      <div className="w-16 h-16 bg-emerald-500/20 text-emerald-600 dark:text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
         <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
         </svg>
       </div>
 
-      <h2 className="text-2xl font-semibold text-white mb-2 text-center">Verify your college email</h2>
-      {intro && <p className="text-slate-300 text-center mb-2">{intro}</p>}
-      <p className="text-slate-400 text-center mb-6">
+      <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-2 text-center">Verify your college email</h2>
+      {intro && <p className="text-slate-700 dark:text-slate-300 text-center mb-2">{intro}</p>}
+      <p className="text-slate-600 dark:text-slate-400 text-center mb-6">
         We sent a verification link to{' '}
-        <span className="text-white font-medium break-all">{email}</span>.
+        <span className="text-slate-900 dark:text-white font-medium break-all">{email}</span>.
         You need to click it before you can log in.
       </p>
 
-      <ol className="space-y-3 mb-6 text-sm text-slate-300">
+      <ol className="space-y-3 mb-6 text-sm text-slate-700 dark:text-slate-300">
         <li className="flex gap-3">
-          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-semibold flex items-center justify-center">1</span>
-          <span>Open your college email in <span className="text-white font-medium">Outlook</span> (sign in with the same college email and its password).</span>
+          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold flex items-center justify-center">1</span>
+          <span>Open your college email in <span className="text-slate-900 dark:text-white font-medium">Outlook</span> (sign in with the same college email and its password).</span>
         </li>
         <li className="flex gap-3">
-          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-semibold flex items-center justify-center">2</span>
-          <span>Find the email from GoodsMandi and click <span className="text-white font-medium">Confirm your email</span>.</span>
+          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold flex items-center justify-center">2</span>
+          <span>Find the email from GoodsMandi and click <span className="text-slate-900 dark:text-white font-medium">Confirm your email</span>.</span>
         </li>
         <li className="flex gap-3">
-          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-semibold flex items-center justify-center">3</span>
+          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold flex items-center justify-center">3</span>
           <span>Come back here and log in.</span>
         </li>
       </ol>
@@ -104,7 +104,7 @@ export function CheckEmailScreen({ email, intro, onBack, backLabel, initialCoold
         </svg>
       </a>
 
-      <div className="mt-4 rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">
+      <div className="mt-4 rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-200">
         Can&apos;t find it? Check your <span className="font-medium">Junk Email</span> folder and the{' '}
         <span className="font-medium">Other</span> tab in Outlook. It can take a couple of minutes to arrive.
       </div>
@@ -126,7 +126,7 @@ export function CheckEmailScreen({ email, intro, onBack, backLabel, initialCoold
       </p>
 
       <div className="mt-6 text-center text-sm">
-        <button type="button" onClick={onBack} className="text-emerald-400 hover:text-emerald-300 font-medium">
+        <button type="button" onClick={onBack} className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-medium">
           {backLabel}
         </button>
       </div>

@@ -94,13 +94,13 @@ export default function ResetPasswordPage() {
   if (sessionError && !sessionReady) {
     return (
       <div className="glass-card p-8 rounded-lg w-full text-center">
-        <div className="w-16 h-16 bg-red-500/20 text-red-400 rounded-full flex items-center justify-center mx-auto mb-4">
+        <div className="w-16 h-16 bg-red-500/20 text-red-600 dark:text-red-400 rounded-full flex items-center justify-center mx-auto mb-4">
           <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </div>
-        <h2 className="text-2xl font-semibold text-white mb-2">Invalid or expired link</h2>
-        <p className="text-slate-400 mb-6">
+        <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-2">Invalid or expired link</h2>
+        <p className="text-slate-600 dark:text-slate-400 mb-6">
           This password reset link is invalid or has expired. Please request a new one.
         </p>
         <button
@@ -117,19 +117,19 @@ export default function ResetPasswordPage() {
     return (
       <div className="glass-card p-8 rounded-lg w-full text-center">
         <Spinner size="lg" />
-        <p className="text-slate-400 mt-4">Verifying your reset link...</p>
+        <p className="text-slate-600 dark:text-slate-400 mt-4">Verifying your reset link...</p>
       </div>
     )
   }
 
   return (
     <div className="glass-card p-8 rounded-lg w-full">
-      <h2 className="text-2xl font-semibold text-white mb-2">Set a new password</h2>
-      <p className="text-slate-400 text-sm mb-6">Enter your new password below.</p>
+      <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-2">Set a new password</h2>
+      <p className="text-slate-600 dark:text-slate-400 text-sm mb-6">Enter your new password below.</p>
       
       <form onSubmit={handleReset} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1">
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             New Password
           </label>
           <div className="relative">
@@ -145,7 +145,7 @@ export default function ResetPasswordPage() {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
               tabIndex={-1}
             >
               <EyeIcon show={showPassword} />
@@ -154,7 +154,7 @@ export default function ResetPasswordPage() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1">
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Confirm Password
           </label>
           <div className="relative">
@@ -170,14 +170,14 @@ export default function ResetPasswordPage() {
             <button
               type="button"
               onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
               tabIndex={-1}
             >
               <EyeIcon show={showConfirmPassword} />
             </button>
           </div>
           {confirmPassword && password !== confirmPassword && (
-            <p className="text-xs text-red-400 mt-1">Passwords do not match</p>
+            <p className="text-xs text-red-600 dark:text-red-400 mt-1">Passwords do not match</p>
           )}
         </div>
 

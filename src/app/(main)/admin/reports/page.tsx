@@ -185,36 +185,36 @@ export default function AdminDashboard() {
     <div>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <h2 className="text-2xl font-semibold text-slate-100">Reports</h2>
-          <p className="text-slate-400 mt-1">Reports from students, and listings flagged for prohibited words.</p>
+          <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">Reports</h2>
+          <p className="text-slate-600 dark:text-slate-400 mt-1">Reports from students, and listings flagged for prohibited words.</p>
         </div>
 
         <div className="flex gap-4">
           <div className="glass-card px-4 py-2 rounded-lg text-center">
-            <div className="text-xl font-bold text-amber-400">{stats.pending}</div>
-            <div className="text-xs text-slate-400 font-semibold">Pending</div>
+            <div className="text-xl font-bold text-amber-600 dark:text-amber-400">{stats.pending}</div>
+            <div className="text-xs text-slate-600 dark:text-slate-400 font-semibold">Pending</div>
           </div>
           <div className="glass-card px-4 py-2 rounded-lg text-center">
-            <div className="text-xl font-bold text-red-400">{stats.confirmed}</div>
-            <div className="text-xs text-slate-400 font-semibold">Confirmed</div>
+            <div className="text-xl font-bold text-red-600 dark:text-red-400">{stats.confirmed}</div>
+            <div className="text-xs text-slate-600 dark:text-slate-400 font-semibold">Confirmed</div>
           </div>
         </div>
       </div>
 
       {flagged.length > 0 && (
         <section className="mb-8" aria-labelledby="flagged-heading">
-          <h2 id="flagged-heading" className="text-lg font-semibold text-slate-100 mb-1">
-            Flagged listings <span className="text-sm font-normal text-slate-400">({flagged.length})</span>
+          <h2 id="flagged-heading" className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-1">
+            Flagged listings <span className="text-sm font-normal text-slate-600 dark:text-slate-400">({flagged.length})</span>
           </h2>
-          <p className="text-sm text-slate-400 mb-4">These mention words on the prohibited list. They are live until you act.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">These mention words on the prohibited list. They are live until you act.</p>
           <ul className="space-y-3">
             {flagged.map((listing) => (
               <li key={listing.id} className="glass-card rounded-lg p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                  <Link href={`/listings/${listing.id}`} className="font-medium text-brand-400 hover:underline break-words">
+                  <Link href={`/listings/${listing.id}`} className="font-medium text-brand-600 dark:text-brand-400 hover:underline break-words">
                     {listing.title}
                   </Link>
-                  {listing.description && <p className="text-sm text-slate-400 mt-1 line-clamp-2">{listing.description}</p>}
+                  {listing.description && <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 line-clamp-2">{listing.description}</p>}
                   <p className="text-xs text-slate-500 mt-1">
                     {listing.seller?.name || 'Unknown'} · {timeAgo(listing.created_at)}
                   </p>
@@ -244,7 +244,7 @@ export default function AdminDashboard() {
                       'Mark this listing as fine? The flag will be cleared.',
                       'Flag cleared'
                     )}
-                    className="btn-ghost text-xs px-3 py-1.5 border border-slate-700 hover:bg-slate-700"
+                    className="btn-ghost text-xs px-3 py-1.5 border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700"
                   >
                     It&apos;s fine
                   </button>
@@ -256,20 +256,20 @@ export default function AdminDashboard() {
       )}
 
       {/* Tabs */}
-      <div className="flex space-x-1 mb-6 p-1 bg-slate-800/50 rounded-lg inline-flex">
+      <div className="flex space-x-1 mb-6 p-1 bg-slate-50 dark:bg-slate-800/50 rounded-lg inline-flex">
         {(['pending', 'confirmed', 'dismissed'] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               activeTab === tab 
-                ? 'bg-slate-700 text-white shadow-sm' 
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-700/50'
+                ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/50'
             }`}
           >
             {tab.charAt(0).toUpperCase() + tab.slice(1)}
             <span className={`ml-2 text-xs py-0.5 px-2 rounded-full ${
-              activeTab === tab ? 'bg-slate-600 text-slate-200' : 'bg-slate-800 text-slate-500'
+              activeTab === tab ? 'bg-slate-300 dark:bg-slate-600 text-slate-800 dark:text-slate-200' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
             }`}>
               {stats[tab]}
             </span>
@@ -282,7 +282,7 @@ export default function AdminDashboard() {
         {filteredReports.length === 0 ? (
           <div className="glass-card p-12 text-center rounded-lg">
             <svg className="w-16 h-16 text-slate-500 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-            <h3 className="text-xl font-semibold text-slate-300 mb-2">No {activeTab} reports</h3>
+            <h3 className="text-xl font-semibold text-slate-700 dark:text-slate-300 mb-2">No {activeTab} reports</h3>
             <p className="text-slate-500">{activeTab === 'pending' ? 'Nothing to review right now.' : `No ${activeTab} reports yet.`}</p>
           </div>
         ) : (
@@ -294,32 +294,32 @@ export default function AdminDashboard() {
                 <div className="flex-1 space-y-4">
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="badge-danger font-medium">{report.category}</span>
-                    <span className="text-sm text-slate-400">{timeAgo(report.created_at)}</span>
+                    <span className="text-sm text-slate-600 dark:text-slate-400">{timeAgo(report.created_at)}</span>
                     {report.reported_listing_id && (
-                      <Link href={`/listings/${report.reported_listing_id}`} className="text-sm text-brand-400 hover:underline">
+                      <Link href={`/listings/${report.reported_listing_id}`} className="text-sm text-brand-600 dark:text-brand-400 hover:underline">
                         View listing
                       </Link>
                     )}
                   </div>
                   
-                  <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700/50">
-                    <p className="text-slate-300 whitespace-pre-wrap">{report.description}</p>
+                  <div className="bg-white/80 dark:bg-slate-900/50 p-4 rounded-lg border border-slate-200 dark:border-slate-700/50">
+                    <p className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap">{report.description}</p>
                   </div>
                   
                   <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
                     <div className="flex items-center gap-2">
                       <span className="text-slate-500">Reporter:</span>
-                      <span className="font-medium text-slate-300">{report.reporter?.name || 'a deleted account'}</span>
+                      <span className="font-medium text-slate-700 dark:text-slate-300">{report.reporter?.name || 'a deleted account'}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-slate-500">Reported User:</span>
-                      <Link href={`/profile/${report.reported_user_id}`} className="font-medium text-brand-400 hover:underline flex items-center gap-1">
+                      <Link href={`/profile/${report.reported_user_id}`} className="font-medium text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
                         {report.reported?.name || 'Unknown'}
                         <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
                       </Link>
                       {report.reported && (
                         <span className={`ml-2 px-2 py-0.5 rounded text-xs font-semibold ${
-                          report.reported.warning_count >= 2 ? 'bg-red-500/20 text-red-400' : 'bg-amber-500/20 text-amber-400'
+                          report.reported.warning_count >= 2 ? 'bg-red-500/20 text-red-600 dark:text-red-400' : 'bg-amber-500/20 text-amber-600 dark:text-amber-400'
                         }`}>
                           Warnings: {report.reported.warning_count}/3
                         </span>
@@ -339,7 +339,7 @@ export default function AdminDashboard() {
                           'Take this listing down? It will be marked as removed.',
                           'Listing removed'
                         )}
-                        className="btn-ghost text-xs px-3 py-1.5 border border-slate-700 hover:bg-slate-700"
+                        className="btn-ghost text-xs px-3 py-1.5 border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700"
                       >
                         Remove listing
                       </button>
@@ -354,7 +354,7 @@ export default function AdminDashboard() {
                         report.reported?.banned ? 'Unban this user?' : 'Ban this user? They will not be able to list, offer, chat, rate or report.',
                         report.reported?.banned ? 'User unbanned' : 'User banned'
                       )}
-                      className="btn-ghost text-xs px-3 py-1.5 border border-slate-700 hover:bg-slate-700"
+                      className="btn-ghost text-xs px-3 py-1.5 border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700"
                     >
                       {report.reported?.banned ? 'Unban user' : 'Ban user'}
                     </button>
@@ -369,7 +369,7 @@ export default function AdminDashboard() {
                           'Reset this user\'s warnings to 0?',
                           'Warnings reset'
                         )}
-                        className="btn-ghost text-xs px-3 py-1.5 border border-slate-700 hover:bg-slate-700"
+                        className="btn-ghost text-xs px-3 py-1.5 border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700"
                       >
                         Reset warnings
                       </button>
@@ -379,14 +379,14 @@ export default function AdminDashboard() {
 
                 {/* Actions Column */}
                 {activeTab === 'pending' && (
-                  <div className="lg:w-48 flex lg:flex-col gap-3 justify-center lg:justify-start lg:border-l lg:border-slate-700/50 lg:pl-6">
+                  <div className="lg:w-48 flex lg:flex-col gap-3 justify-center lg:justify-start lg:border-l lg:border-slate-200 dark:lg:border-slate-700/50 lg:pl-6">
                     <button 
                       onClick={() => handleAction(report.id, report.reported_user_id, 'confirmed')}
                       disabled={!!processingId}
                       className="btn-danger w-full flex justify-center items-center gap-2"
                     >
                       {processingId === report.id ? (
-                        <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                        <span className="w-4 h-4 border-2 border-red-200 dark:border-white/30 border-t-red-600 dark:border-t-white rounded-full animate-spin"></span>
                       ) : (
                         <>
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
@@ -397,7 +397,7 @@ export default function AdminDashboard() {
                     <button 
                       onClick={() => handleAction(report.id, report.reported_user_id, 'dismissed')}
                       disabled={!!processingId}
-                      className="btn-ghost w-full hover:bg-slate-700 hover:text-white"
+                      className="btn-ghost w-full hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white"
                     >
                       Dismiss Report
                     </button>

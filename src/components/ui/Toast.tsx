@@ -59,26 +59,26 @@ function ToastItem({ toast, onClose }: { toast: ToastMessage, onClose: () => voi
 
   const icons = {
     success: (
-      <svg className="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg className="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
       </svg>
     ),
     error: (
-      <svg className="w-5 h-5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg className="w-5 h-5 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
       </svg>
     ),
     info: (
-      <svg className="w-5 h-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg className="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
     )
   }
 
   const bgColors = {
-    success: 'bg-slate-900 border-emerald-500/40',
-    error: 'bg-slate-900 border-red-500/40',
-    info: 'bg-slate-900 border-blue-500/40'
+    success: 'bg-white border-emerald-200 border-l-4 dark:bg-slate-900 border-l-emerald-500 dark:border-emerald-500/40',
+    error: 'bg-white border-red-200 border-l-4 dark:bg-slate-900 border-l-red-500 dark:border-red-500/40',
+    info: 'bg-white border-blue-200 border-l-4 dark:bg-slate-900 border-l-blue-500 dark:border-blue-500/40'
   }
 
   return (
@@ -90,12 +90,12 @@ function ToastItem({ toast, onClose }: { toast: ToastMessage, onClose: () => voi
       <div className="flex-shrink-0 mr-3">
         {icons[toast.type]}
       </div>
-      <div className="flex-1 text-sm font-medium text-white mr-4">
+      <div className="flex-1 text-sm font-medium text-slate-900 dark:text-white mr-4">
         {toast.message}
       </div>
       <button
         onClick={onClose}
-        className="flex-shrink-0 text-slate-400 hover:text-white transition-colors"
+        className="flex-shrink-0 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
       >
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

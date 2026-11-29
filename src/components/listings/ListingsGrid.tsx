@@ -133,8 +133,8 @@ export default function ListingsGrid({
   const chipClass = (active: boolean) =>
     `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border whitespace-nowrap text-sm transition-colors ${
       active
-        ? 'bg-slate-100 text-slate-900 border-slate-100'
-        : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600 hover:text-white'
+        ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-900 dark:border-slate-100'
+        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-white'
     }`;
 
   return (
@@ -164,7 +164,7 @@ export default function ListingsGrid({
             <button
               type="button"
               onClick={() => changeQuery('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 hover:text-white"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white"
               aria-label="Clear search"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -182,7 +182,7 @@ export default function ListingsGrid({
             onChange={(e) => setSortBy(e.target.value as SortKey)}
           >
             {SORT_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value} className="bg-slate-900 text-slate-200">
+              <option key={option.value} value={option.value} className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
                 {option.label}
               </option>
             ))}
@@ -255,13 +255,13 @@ export default function ListingsGrid({
         />
       ) : (
         <>
-          <div className="flex items-center justify-between text-sm text-slate-400">
+          <div className="flex items-center justify-between text-sm text-slate-600 dark:text-slate-400">
             <span aria-live="polite">
               {searching ? 'Searching...' : <>{total} {total === 1 ? 'listing' : 'listings'}</>}
-              {selectedCategory !== 'All' && <> in <span className="text-slate-200">{selectedCategory}</span></>}
+              {selectedCategory !== 'All' && <> in <span className="text-slate-800 dark:text-slate-200">{selectedCategory}</span></>}
             </span>
             {hasFilters && (
-              <button type="button" onClick={clearFilters} className="text-brand-400 hover:text-brand-300">
+              <button type="button" onClick={clearFilters} className="text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
                 Clear filters
               </button>
             )}
@@ -296,11 +296,11 @@ function EmptyState({
   detail?: string;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-800 px-4 py-16 text-center">
-      <h3 className="text-lg font-medium text-white mb-2">{title}</h3>
-      <p className="text-slate-400 max-w-sm mb-5">{body}</p>
+    <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-200 dark:border-slate-800 px-4 py-16 text-center">
+      <h3 className="text-lg font-medium text-slate-900 dark:text-white mb-2">{title}</h3>
+      <p className="text-slate-600 dark:text-slate-400 max-w-sm mb-5">{body}</p>
       {action}
-      {detail && <p className="mt-4 text-xs text-slate-600">{detail}</p>}
+      {detail && <p className="mt-4 text-xs text-slate-400 dark:text-slate-600">{detail}</p>}
     </div>
   );
 }

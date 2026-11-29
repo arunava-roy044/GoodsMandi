@@ -19,7 +19,7 @@ const TABS: { id: Tab; label: string }[] = [
 export function Ticks({ seen, className = '' }: { seen: boolean; className?: string }) {
   return (
     <svg
-      className={`inline-block h-4 w-4 shrink-0 ${seen ? 'text-sky-400' : 'text-slate-500'} ${className}`}
+      className={`inline-block h-4 w-4 shrink-0 ${seen ? 'text-sky-600 dark:text-sky-400' : 'text-slate-500'} ${className}`}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -129,11 +129,11 @@ export default function ConversationList() {
   return (
     <div className="flex h-full flex-col">
       {/* Header, search and tabs */}
-      <div className="border-b border-slate-800 px-4 pt-4 pb-3 space-y-3">
+      <div className="border-b border-slate-200 dark:border-slate-800 px-4 pt-4 pb-3 space-y-3">
         <div className="flex items-baseline justify-between">
-          <h1 className="text-xl font-semibold text-white">Messages</h1>
+          <h1 className="text-xl font-semibold text-slate-900 dark:text-white">Messages</h1>
           {totalUnread > 0 && (
-            <span className="text-xs font-medium text-brand-400">{totalUnread} unread</span>
+            <span className="text-xs font-medium text-brand-600 dark:text-brand-400">{totalUnread} unread</span>
           )}
         </div>
         <div className="relative">
@@ -160,7 +160,7 @@ export default function ConversationList() {
               className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                 tab === t.id
                   ? 'bg-brand-600 text-white'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               {t.label}
@@ -172,7 +172,7 @@ export default function ConversationList() {
       {/* List */}
       <div className="flex-1 overflow-y-auto">
         {loading ? (
-          <div className="divide-y divide-slate-800" aria-busy="true">
+          <div className="divide-y divide-slate-200 dark:divide-slate-800" aria-busy="true">
             {[1, 2, 3, 4].map((i) => (
               <div key={i} className="flex items-center gap-3 p-4">
                 <div className="skeleton h-12 w-12 rounded-full" />
@@ -185,22 +185,22 @@ export default function ConversationList() {
           </div>
         ) : fetchError ? (
           <div className="px-6 py-12 text-center">
-            <h2 className="text-base font-medium text-white mb-2">Couldn&apos;t load your messages</h2>
-            <p className="text-sm text-slate-400 mb-5">Something went wrong on our side.</p>
+            <h2 className="text-base font-medium text-slate-900 dark:text-white mb-2">Couldn&apos;t load your messages</h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mb-5">Something went wrong on our side.</p>
             <button type="button" onClick={() => { setLoading(true); fetchConversations(); }} className="btn-secondary">
               Try again
             </button>
-            <p className="mt-4 text-xs text-slate-600">{fetchError}</p>
+            <p className="mt-4 text-xs text-slate-400 dark:text-slate-600">{fetchError}</p>
           </div>
         ) : conversations.length === 0 ? (
           <div className="px-6 py-12 text-center">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-slate-800 text-slate-400">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 10h8M8 14h5m-9 6l2.5-3H18a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v14z" />
               </svg>
             </div>
-            <h2 className="text-base font-medium text-white mb-2">No messages yet</h2>
-            <p className="text-sm text-slate-400 mb-5 max-w-xs mx-auto">
+            <h2 className="text-base font-medium text-slate-900 dark:text-white mb-2">No messages yet</h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mb-5 max-w-xs mx-auto">
               When you make an offer or someone makes one on your item, you can chat with them here.
             </p>
             <Link href="/listings" className="btn-primary">
@@ -208,11 +208,11 @@ export default function ConversationList() {
             </Link>
           </div>
         ) : visible.length === 0 ? (
-          <p className="px-6 py-10 text-center text-sm text-slate-400">
+          <p className="px-6 py-10 text-center text-sm text-slate-600 dark:text-slate-400">
             {search.trim() ? `No chats match "${search.trim()}".` : tab === 'buying' ? "You haven't messaged any sellers yet." : 'No one has messaged you about your items yet.'}
           </p>
         ) : (
-          <ul className="divide-y divide-slate-800/70">
+          <ul className="divide-y divide-slate-200 dark:divide-slate-800/70">
             {visible.map((conv) => {
               const href = `/chat/${conv.listing_id}/${conv.other_user_id}`;
               const active = pathname === href;
@@ -223,14 +223,14 @@ export default function ConversationList() {
                     href={href}
                     aria-current={active ? 'page' : undefined}
                     className={`flex items-center gap-3 px-4 py-3 transition-colors ${
-                      active ? 'bg-brand-500/10' : 'hover:bg-slate-800/50'
+                      active ? 'bg-brand-500/10' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
                     }`}
                   >
                     {/* Person, with the item photo tucked in the corner */}
                     <div className="relative shrink-0">
                       <Avatar name={conv.other_user_name} photo={conv.other_user_photo} size="lg" />
                       {conv.listing_photo && (
-                        <span className="absolute -bottom-1 -right-1 h-6 w-6 overflow-hidden rounded-md border-2 border-slate-900 bg-slate-700">
+                        <span className="absolute -bottom-1 -right-1 h-6 w-6 overflow-hidden rounded-md border-2 border-white dark:border-slate-900 bg-slate-200 dark:bg-slate-700">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={conv.listing_photo} alt="" className="h-full w-full object-cover" />
                         </span>
@@ -239,10 +239,10 @@ export default function ConversationList() {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className={`truncate ${unread ? 'font-semibold text-white' : 'font-medium text-slate-100'}`}>
+                        <span className={`truncate ${unread ? 'font-semibold text-slate-900 dark:text-white' : 'font-medium text-slate-900 dark:text-slate-100'}`}>
                           {conv.other_user_name}
                         </span>
-                        <span className={`shrink-0 text-xs ${unread ? 'font-medium text-brand-400' : 'text-slate-500'}`}>
+                        <span className={`shrink-0 text-xs ${unread ? 'font-medium text-brand-600 dark:text-brand-400' : 'text-slate-500'}`}>
                           {chatTimeLabel(conv.last_message_time)}
                         </span>
                       </div>
@@ -250,13 +250,13 @@ export default function ConversationList() {
                       <div className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500">
                         <span className="truncate">{conv.listing_title ?? 'Listing no longer available'}</span>
                         {conv.listing_price != null && (
-                          <span className="shrink-0 text-slate-400">· {formatPrice(Number(conv.listing_price))}</span>
+                          <span className="shrink-0 text-slate-600 dark:text-slate-400">· {formatPrice(Number(conv.listing_price))}</span>
                         )}
                         {conv.listing_status === 'sold' && <span className="badge-neutral shrink-0 py-0 text-[10px]">Sold</span>}
                       </div>
 
                       <div className="mt-0.5 flex items-center justify-between gap-2">
-                        <p className={`flex min-w-0 items-center gap-1 text-sm ${unread ? 'text-white' : 'text-slate-400'}`}>
+                        <p className={`flex min-w-0 items-center gap-1 text-sm ${unread ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-400'}`}>
                           {conv.last_message_mine && <Ticks seen={conv.last_message_seen} />}
                           <span className="truncate">{conv.last_message}</span>
                         </p>

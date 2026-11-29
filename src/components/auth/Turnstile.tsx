@@ -80,7 +80,8 @@ export function Turnstile({ onToken, resetSignal = 0, appearance = 'always' }: P
         if (cancelled || !box.current || !window.turnstile) return
         widgetId.current = window.turnstile.render(box.current, {
           sitekey: TURNSTILE_SITE_KEY,
-          theme: 'dark',
+          // Match the site's light/dark switch (set on <html> before the page paints)
+          theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
           size: 'flexible',
           appearance,
           callback: (token: string) => onTokenRef.current(token),
@@ -106,7 +107,7 @@ export function Turnstile({ onToken, resetSignal = 0, appearance = 'always' }: P
     <div className="mt-4">
       <div ref={box} />
       {failed && (
-        <p className="text-sm text-amber-300 text-center">
+        <p className="text-sm text-amber-700 dark:text-amber-300 text-center">
           The security check could not load. Turn off any ad blocker for this site, or try another browser, then reload the page.
         </p>
       )}

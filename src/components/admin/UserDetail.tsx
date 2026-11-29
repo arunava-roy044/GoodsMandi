@@ -74,7 +74,7 @@ export default function UserDetail({ id }: { id: string }) {
   if (error) {
     return (
       <div className="glass-card p-8 text-center">
-        <p className="mb-4 text-red-300" role="alert">{error}</p>
+        <p className="mb-4 text-red-700 dark:text-red-300" role="alert">{error}</p>
         <Link href="/admin/users" className="btn-secondary">Back to users</Link>
       </div>
     );
@@ -87,7 +87,7 @@ export default function UserDetail({ id }: { id: string }) {
 
   return (
     <div className="space-y-6">
-      <Link href="/admin/users" className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white">
+      <Link href="/admin/users" className="inline-flex items-center gap-1 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
         All users
       </Link>
@@ -95,7 +95,7 @@ export default function UserDetail({ id }: { id: string }) {
       <section className="glass-card rounded-lg p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-4">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-700 text-xl font-semibold text-white">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700 text-xl font-semibold text-slate-900 dark:text-white">
               {p.profile_photo_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={p.profile_photo_url} alt="" className="h-full w-full object-cover" />
@@ -104,8 +104,8 @@ export default function UserDetail({ id }: { id: string }) {
               )}
             </span>
             <div>
-              <h2 className="text-2xl font-semibold text-white">{p.name}</h2>
-              <p className="text-sm text-slate-400">{p.email}</p>
+              <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">{p.name}</h2>
+              <p className="text-sm text-slate-600 dark:text-slate-400">{p.email}</p>
               <p className="mt-0.5 text-xs text-slate-500">
                 {p.year_of_study ? `Year ${p.year_of_study}` : 'Year not set'}{p.branch_course ? `, ${p.branch_course}` : ''} · joined {formatDate(p.created_at)} · last seen {formatDate(p.last_sign_in_at)}
               </p>
@@ -124,21 +124,21 @@ export default function UserDetail({ id }: { id: string }) {
             ['Offers made', c.offers_made], ['Messages sent', c.messages_sent], ['Reports against', c.reports_against],
             ['Reports made', c.reports_made], ['Rating', Number(p.rating_avg ?? 0) > 0 ? Number(p.rating_avg).toFixed(1) : '—'],
           ].map(([label, value]) => (
-            <div key={label as string} className="rounded-md border border-slate-800 bg-slate-950/40 px-3 py-2">
+            <div key={label as string} className="rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 px-3 py-2">
               <dt className="text-xs text-slate-500">{label}</dt>
-              <dd className="text-lg font-semibold text-slate-100">{value}</dd>
+              <dd className="text-lg font-semibold text-slate-900 dark:text-slate-100">{value}</dd>
             </div>
           ))}
         </dl>
         <p className="mt-3 text-xs text-slate-500">
           {detail.consent ? `Agreed to Privacy Notice ${detail.consent.notice_version} on ${formatDate(detail.consent.accepted_at)}.` : 'No consent record: this account was created before consent was recorded.'}
-          {' '}<Link href={`/profile/${p.id}`} className="text-emerald-400 hover:underline">View public profile</Link>
+          {' '}<Link href={`/profile/${p.id}`} className="text-emerald-600 dark:text-emerald-400 hover:underline">View public profile</Link>
         </p>
       </section>
 
       <section className="glass-card rounded-lg p-5" aria-labelledby="actions-heading">
-        <h3 id="actions-heading" className="mb-3 text-lg font-semibold text-white">Actions</h3>
-        <label htmlFor="reason" className="mb-1 block text-sm text-slate-400">Reason (saved in the activity log; needed to ban)</label>
+        <h3 id="actions-heading" className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">Actions</h3>
+        <label htmlFor="reason" className="mb-1 block text-sm text-slate-600 dark:text-slate-400">Reason (saved in the activity log; needed to ban)</label>
         <input id="reason" value={reason} onChange={(e) => setReason(e.target.value)} maxLength={500} className="input-field mb-4 w-full" placeholder="For example: confirmed no-show on three deals" disabled={busy} />
         <div className="flex flex-wrap gap-2">
           {p.banned ? (
@@ -150,26 +150,26 @@ export default function UserDetail({ id }: { id: string }) {
             <button type="button" disabled={busy} className="btn-secondary" onClick={() => run('admin_reset_warnings', { target: p.id }, `Reset ${p.name}'s warnings to 0?`, 'Warnings reset')}>Reset warnings</button>
           )}
           {p.is_admin ? (
-            <button type="button" disabled={busy} className="btn-ghost border border-slate-700" onClick={() => run('admin_set_admin', { target: p.id, make_admin: false }, `Take admin rights away from ${p.name}?`, 'Admin rights removed')}>Remove admin rights</button>
+            <button type="button" disabled={busy} className="btn-ghost border border-slate-300 dark:border-slate-700" onClick={() => run('admin_set_admin', { target: p.id, make_admin: false }, `Take admin rights away from ${p.name}?`, 'Admin rights removed')}>Remove admin rights</button>
           ) : (
-            <button type="button" disabled={busy} className="btn-ghost border border-slate-700" onClick={() => run('admin_set_admin', { target: p.id, make_admin: true }, `Make ${p.name} an admin? They will be able to see every student's email and moderate the whole site.`, `${p.name} is now an admin`)}>Make admin</button>
+            <button type="button" disabled={busy} className="btn-ghost border border-slate-300 dark:border-slate-700" onClick={() => run('admin_set_admin', { target: p.id, make_admin: true }, `Make ${p.name} an admin? They will be able to see every student's email and moderate the whole site.`, `${p.name} is now an admin`)}>Make admin</button>
           )}
         </div>
       </section>
 
       <section className="glass-card overflow-x-auto rounded-lg" aria-labelledby="listings-heading">
-        <h3 id="listings-heading" className="px-5 pt-5 text-lg font-semibold text-white">Listings</h3>
+        <h3 id="listings-heading" className="px-5 pt-5 text-lg font-semibold text-slate-900 dark:text-white">Listings</h3>
         {detail.listings.length === 0 ? (
-          <p className="p-5 text-sm text-slate-400">No listings.</p>
+          <p className="p-5 text-sm text-slate-600 dark:text-slate-400">No listings.</p>
         ) : (
           <table className="mt-3 w-full min-w-[560px] text-left text-sm">
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {detail.listings.map((l) => (
                 <tr key={l.id}>
-                  <td className="px-5 py-2.5 text-slate-200">
+                  <td className="px-5 py-2.5 text-slate-800 dark:text-slate-200">
                     {l.status === 'active' ? <Link href={`/listings/${l.id}`} className="hover:underline">{l.title}</Link> : l.title}
                   </td>
-                  <td className="px-3 py-2.5 text-slate-400">{formatPrice(Number(l.asking_price))}</td>
+                  <td className="px-3 py-2.5 text-slate-600 dark:text-slate-400">{formatPrice(Number(l.asking_price))}</td>
                   <td className="px-3 py-2.5">
                     <span className={LISTING_BADGE[l.status] ?? 'badge-neutral'}>{l.status}</span>
                     {l.removed_reason && <span className="ml-2 text-xs text-slate-500">({l.removed_reason})</span>}
@@ -185,37 +185,37 @@ export default function UserDetail({ id }: { id: string }) {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="glass-card rounded-lg p-5" aria-labelledby="reports-heading">
-          <h3 id="reports-heading" className="mb-3 text-lg font-semibold text-white">Reports against this person</h3>
+          <h3 id="reports-heading" className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">Reports against this person</h3>
           {detail.reports_against.length === 0 ? (
-            <p className="text-sm text-slate-400">None.</p>
+            <p className="text-sm text-slate-600 dark:text-slate-400">None.</p>
           ) : (
             <ul className="space-y-3">
               {detail.reports_against.map((r) => (
-                <li key={r.id} className="rounded-md border border-slate-800 bg-slate-950/40 p-3 text-sm">
+                <li key={r.id} className="rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 p-3 text-sm">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium text-slate-200">{r.category}</span>
+                    <span className="font-medium text-slate-800 dark:text-slate-200">{r.category}</span>
                     <span className={REPORT_BADGE[r.status] ?? 'badge-neutral'}>{r.status}</span>
                     <span className="text-xs text-slate-500">by {r.reporter_name ?? 'a deleted account'} · {formatDate(r.created_at)}</span>
                   </div>
-                  {r.description && <p className="mt-1.5 whitespace-pre-wrap text-slate-400">{r.description}</p>}
+                  {r.description && <p className="mt-1.5 whitespace-pre-wrap text-slate-600 dark:text-slate-400">{r.description}</p>}
                 </li>
               ))}
             </ul>
           )}
-          <Link href="/admin/reports" className="mt-3 inline-block text-sm text-emerald-400 hover:underline">Open the reports queue</Link>
+          <Link href="/admin/reports" className="mt-3 inline-block text-sm text-emerald-600 dark:text-emerald-400 hover:underline">Open the reports queue</Link>
         </section>
 
         <section className="glass-card rounded-lg p-5" aria-labelledby="history-heading">
-          <h3 id="history-heading" className="mb-3 text-lg font-semibold text-white">What admins did about this person</h3>
+          <h3 id="history-heading" className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">What admins did about this person</h3>
           {detail.admin_history.length === 0 ? (
-            <p className="text-sm text-slate-400">Nothing yet.</p>
+            <p className="text-sm text-slate-600 dark:text-slate-400">Nothing yet.</p>
           ) : (
             <ul className="space-y-3">
               {detail.admin_history.map((a) => (
                 <li key={a.id} className="text-sm">
-                  <span className="font-medium text-slate-200">{actionLabel(a.action)}</span>
+                  <span className="font-medium text-slate-800 dark:text-slate-200">{actionLabel(a.action)}</span>
                   <span className="text-slate-500"> · {a.admin_name ?? 'an admin'} · {formatDateTime(a.created_at)}</span>
-                  {a.reason && <p className="text-slate-400">{a.reason}</p>}
+                  {a.reason && <p className="text-slate-600 dark:text-slate-400">{a.reason}</p>}
                 </li>
               ))}
             </ul>

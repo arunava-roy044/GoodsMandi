@@ -4,15 +4,24 @@
 
 @layer base {
   :root {
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --card: #ffffff;
+    --card-border: #e2e8f0;
+    --accent: #10b981;
+    --accent-hover: #047857;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+  }
+
+  html.dark {
     --background: #020617;
     --foreground: #f8fafc;
     --card: rgba(255, 255, 255, 0.03);
     --card-border: rgba(255, 255, 255, 0.08);
-    --accent: #10b981;
     --accent-hover: #34d399;
-    --danger: #ef4444;
-    --warning: #f59e0b;
-    --info: #3b82f6;
+    color-scheme: dark;
   }
 
   * {
@@ -23,7 +32,7 @@
 
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
@@ -36,7 +45,11 @@
   }
 
   ::selection {
-    background: rgba(16, 185, 129, 0.35);
+    background: rgba(16, 185, 129, 0.25);
+    color: #0f172a;
+  }
+
+  html.dark ::selection {
     color: white;
   }
 
@@ -51,11 +64,19 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(15, 23, 42, 0.15);
     border-radius: 3px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
+    background: rgba(15, 23, 42, 0.3);
+  }
+
+  html.dark ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  html.dark ::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.2);
   }
 }
@@ -63,41 +84,41 @@
 @layer components {
   /* Card: flat surface with a thin border */
   .glass-card {
-    @apply bg-slate-900 border border-slate-800 rounded-lg;
+    @apply bg-white border border-slate-200 rounded-lg shadow-sm dark:bg-slate-900 dark:border-slate-800 dark:shadow-none;
   }
 
   .glass-card-hover {
-    @apply glass-card transition-colors duration-150;
+    @apply glass-card transition-[border-color,box-shadow] duration-150;
   }
 
   .glass-card-hover:hover {
-    @apply border-slate-700;
+    @apply border-slate-300 shadow-md dark:border-slate-700 dark:shadow-none;
   }
 
   /* Input Styles */
   .input-field {
-    @apply w-full px-3 py-2.5 bg-slate-950 border border-slate-700 rounded-md text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors duration-150;
+    @apply w-full px-3 py-2.5 bg-white border border-slate-300 rounded-md text-slate-900 placeholder-slate-400 shadow-sm dark:bg-slate-950 dark:border-slate-700 dark:text-white dark:placeholder-slate-500 dark:shadow-none focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors duration-150;
   }
 
   .input-field:hover {
-    @apply border-slate-600;
+    @apply border-slate-400 dark:border-slate-600;
   }
 
   /* Button Styles */
   .btn-primary {
-    @apply px-5 py-2.5 bg-brand-600 text-white font-medium rounded-md hover:bg-brand-700 transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply px-5 py-2.5 bg-brand-600 text-white font-medium rounded-md hover:bg-brand-700 shadow-sm transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-secondary {
-    @apply px-5 py-2.5 bg-slate-900 border border-slate-700 text-slate-200 font-medium rounded-md hover:bg-slate-800 transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply px-5 py-2.5 bg-white border border-slate-300 text-slate-800 font-medium rounded-md shadow-sm hover:bg-slate-50 hover:border-slate-400 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-200 dark:shadow-none dark:hover:bg-slate-800 transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-danger {
-    @apply px-5 py-2.5 bg-transparent border border-red-500/40 text-red-400 font-medium rounded-md hover:bg-red-500/10 transition-colors duration-150;
+    @apply px-5 py-2.5 bg-white border border-red-300 text-red-600 font-medium rounded-md hover:bg-red-50 dark:bg-transparent dark:border-red-500/40 dark:text-red-400 dark:hover:bg-red-500/10 transition-colors duration-150;
   }
 
   .btn-ghost {
-    @apply px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-800 rounded-md transition-colors duration-150;
+    @apply px-4 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 rounded-md transition-colors duration-150;
   }
 
   /* Badge Styles */
@@ -106,33 +127,33 @@
   }
 
   .badge-success {
-    @apply badge bg-brand-500/10 text-brand-400 border border-brand-500/20;
+    @apply badge bg-brand-50 text-brand-700 border border-brand-200 dark:bg-brand-500/10 dark:text-brand-400 dark:border-brand-500/20;
   }
 
   .badge-warning {
-    @apply badge bg-amber-500/10 text-amber-400 border border-amber-500/20;
+    @apply badge bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20;
   }
 
   .badge-danger {
-    @apply badge bg-red-500/10 text-red-400 border border-red-500/20;
+    @apply badge bg-red-50 text-red-700 border border-red-200 dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/20;
   }
 
   .badge-info {
-    @apply badge bg-blue-500/10 text-blue-400 border border-blue-500/20;
+    @apply badge bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-500/10 dark:text-blue-400 dark:border-blue-500/20;
   }
 
   .badge-neutral {
-    @apply badge bg-slate-800 text-slate-300 border border-slate-700;
+    @apply badge bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700;
   }
 
   /* Logo / headings that used to be gradient text: now plain */
   .gradient-text {
-    @apply text-white;
+    @apply text-slate-900 dark:text-white;
   }
 
   /* Skeleton loader */
   .skeleton {
-    @apply bg-slate-800 rounded animate-pulse;
+    @apply bg-slate-200 rounded animate-pulse dark:bg-slate-800;
   }
 
   /* Toast */
