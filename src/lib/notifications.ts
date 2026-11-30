@@ -19,6 +19,8 @@ export type NotificationKind =
   | 'listing_expired'
   | 'privacy_request_update'
   | 'listing_restored'
+  | 'buyer_cancelled_relisted'
+  | 'buyer_cancelled_promoted'
   | 'moderator_message';
 
 export const NOTIFICATION_COLUMNS =
@@ -73,6 +75,10 @@ export function notificationText(n: AppNotification): string {
       return `${item} expired after 60 days without new offers. Open it to renew.`;
     case 'listing_restored':
       return `A moderator put ${item} back up.`;
+    case 'buyer_cancelled_relisted':
+      return `${who} cancelled their purchase of ${item}. It is back up for sale.`;
+    case 'buyer_cancelled_promoted':
+      return `${who} cancelled their purchase of ${item}. Your backup buyer has it now.`;
     case 'moderator_message':
       return `Message from the GoodsMandi team: ${n.message?.trim() || 'Please check your listings.'}`;
     case 'privacy_request_update':
@@ -87,6 +93,7 @@ export function notificationHref(n: AppNotification): string {
     return `/chat/${n.listing_id}/${n.actor_id}`;
   }
   if (n.kind === 'privacy_request_update') return '/privacy/request';
+  if (n.kind === 'report_reviewed') return '/reports';
   if (n.listing_id) return `/listings/${n.listing_id}`;
   return '/profile';
 }

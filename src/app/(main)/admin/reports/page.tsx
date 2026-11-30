@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { timeAgo, errorMessage } from '@/lib/utils';
 import { useToast } from '@/components/ui/Toast';
+import ReportEvidence, { type ReportChatMessage } from '@/components/admin/ReportEvidence';
 
 type Report = {
   id: string;
@@ -16,6 +17,10 @@ type Report = {
   description: string;
   status: 'pending' | 'confirmed' | 'dismissed';
   created_at: string;
+  reported_message_id: string | null;
+  from_chat: boolean;
+  evidence_paths: string[];
+  chat_context: ReportChatMessage[] | null;
   reporter: { name: string } | null;
   reported: { name: string; warning_count: number; banned: boolean };
 };
@@ -57,6 +62,10 @@ export default function AdminDashboard() {
           description,
           status,
           created_at,
+          reported_message_id,
+          from_chat,
+          evidence_paths,
+          chat_context,
           reporter:profiles!reporter_id(name),
           reported:profiles!reported_user_id(name, warning_count, banned)
         `)
@@ -335,6 +344,9 @@ export default function AdminDashboard() {
                 <div className="flex-1 space-y-4">
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="badge-danger font-medium">{report.category}</span>
+                    {(report.reported_message_id || report.from_chat) && (
+                      <span className="badge-neutral">{report.reported_message_id ? 'Chat message' : 'Whole chat'}</span>
+                    )}
                     <span className="text-sm text-slate-600 dark:text-slate-400">{timeAgo(report.created_at)}</span>
                     {report.reported_listing_id && (
                       <Link href={`/listings/${report.reported_listing_id}`} className="text-sm text-brand-600 dark:text-brand-400 hover:underline">
@@ -347,6 +359,13 @@ export default function AdminDashboard() {
                     <p className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap">{report.description}</p>
                   </div>
                   
+                  <ReportEvidence
+                    chatContext={report.chat_context}
+                    evidencePaths={report.evidence_paths ?? []}
+                    reporterName={report.reporter?.name || 'Reporter'}
+                    reportedName={report.reported?.name || 'Reported person'}
+                  />
+
                   <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
                     <div className="flex items-center gap-2">
                       <span className="text-slate-500">Reporter:</span>

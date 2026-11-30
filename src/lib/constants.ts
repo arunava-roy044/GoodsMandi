@@ -51,9 +51,26 @@ export const REPORT_CATEGORIES = [
   'Harassment',
   'Fake/Prohibited item',
   'Scam',
+  'Spam',
+  'Threats',
+  'Inappropriate photo',
+  'Misleading listing',
+  'Other',
 ] as const;
 
 export type ReportCategory = (typeof REPORT_CATEGORIES)[number];
+
+// What can be reported, and the reasons that make sense for each
+export const REPORT_REASONS = {
+  listing: ['Fake/Prohibited item', 'Scam', 'Misleading listing', 'Inappropriate photo', 'Spam', 'Other'],
+  message: ['Harassment', 'Threats', 'Scam', 'Spam', 'Inappropriate photo', 'Other'],
+  chat: ['Harassment', 'Threats', 'Scam', 'Spam', 'No-show', 'Other'],
+  user: ['No-show', 'Harassment', 'Scam', 'Spam', 'Other'],
+} as const satisfies Record<string, readonly ReportCategory[]>;
+
+export type ReportSubject = keyof typeof REPORT_REASONS;
+
+export const MAX_REPORT_EVIDENCE = 3;
 
 // Listing statuses
 export const LISTING_STATUSES = ['active', 'sold', 'removed'] as const;

@@ -13,6 +13,7 @@ ALTER TABLE public.notifications
         'deal_cancelled', 'listing_relisted', 'new_message', 'report_reviewed',
         'warning_received', 'account_banned', 'account_unbanned', 'listing_removed',
         'listing_expired', 'privacy_request_update', 'listing_restored',
+        'buyer_cancelled_relisted', 'buyer_cancelled_promoted',
         'moderator_message'
     ));
 

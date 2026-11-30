@@ -11,6 +11,7 @@ import BidDashboard from '@/components/listings/BidDashboard';
 import RatingModal from '@/components/ratings/RatingModal';
 import ReportModal from '@/components/reports/ReportModal';
 import BidModalController from './BidModalController';
+import MyOfferActions from '@/components/listings/MyOfferActions';
 import DeleteListingButton from './DeleteListingButton';
 
 type ListingDetail = {
@@ -210,6 +211,7 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
             {/* Buyer actions */}
             {isActive && !isSeller && currentUserId && (
               <div className="space-y-2">
+                <MyOfferActions listingId={listing.id} />
                 <BidModalController listing={{ id: listing.id, title: listing.title, asking_price: Number(listing.asking_price) }} />
                 <Link href={`/chat/${listing.id}/${listing.seller_id}`} className="btn-secondary block w-full text-center">
                   Message seller
@@ -239,6 +241,7 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
                 <p className="text-slate-700 dark:text-slate-300">
                   {isBuyer ? 'You bought this item.' : <>Sold to <span className="font-semibold text-slate-900 dark:text-white">{listing.winner?.name || 'a buyer'}</span></>}
                 </p>
+                {isBuyer && <div className="mt-4 text-left"><MyOfferActions listingId={listing.id} /></div>}
                 {(isBuyer || isSeller) && listing.selected_bidder_id && (
                   <div className="mt-4 flex flex-wrap justify-center gap-2">
                     <Link href={`/chat/${listing.id}/${isSeller ? listing.selected_bidder_id : listing.seller_id}`} className="btn-secondary text-sm">
