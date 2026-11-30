@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/client';
 import { errorMessage, formatPrice } from '@/lib/utils';
 import { CHAT_READ_EVENT, QUICK_REPLIES, dayLabel, isSameDay, messageTime } from '@/lib/chat';
 import ReportModal from '@/components/reports/ReportModal';
+import MyOfferActions from '@/components/listings/MyOfferActions';
 import Avatar from '@/components/chat/Avatar';
 import { Ticks } from '@/components/chat/ConversationList';
 
@@ -383,6 +384,9 @@ export default function ChatThreadPage() {
           </div>
         )
       )}
+
+      {/* The buyer's own offer: withdraw it, or cancel once accepted */}
+      {!loading && !loadError && listing && !iAmSeller && <MyOfferActions listingId={listingId} compact />}
 
       {/* Messages */}
       <div ref={scrollRef} className="relative flex-1 overflow-y-auto bg-slate-50 dark:bg-slate-950/40 px-3 py-4 sm:px-4">
