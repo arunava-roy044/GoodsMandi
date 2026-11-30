@@ -6,7 +6,7 @@
 //   2. prepare_account_deletion(): refuse while a report about them is waiting for
 //      review, and keep a scrambled copy of their email with any warnings or ban, so a
 //      new account with the same email can't escape them
-//   3. delete everything in their folder in the listing-photos, profile-photos and chat-photos buckets
+//   3. delete everything in their folder in the listing-photos, profile-photos, chat-photos and report-evidence buckets
 //   4. delete their login; the database then deletes their profile, listings, offers,
 //      messages, ratings, notifications and consent record (ON DELETE CASCADE).
 //      Reports they made stay, without their name.
@@ -14,7 +14,7 @@
 // Deploy with:  supabase functions deploy delete-account
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const BUCKETS = ['listing-photos', 'profile-photos', 'chat-photos'];
+const BUCKETS = ['listing-photos', 'profile-photos', 'chat-photos', 'report-evidence'];
 const PAGE = 100;
 const MAX_PAGES = 50; // 5,000 files per bucket, far above the 5-photo, 20-listing limits
 

@@ -89,6 +89,8 @@ export default function ChatThreadPage() {
   // Where you had read up to before opening this chat, for the "New messages" line
   const [myPreviousRead, setMyPreviousRead] = useState<string | null>(null);
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
+  // Set when one specific message is being reported (otherwise the whole chat is)
+  const [reportingMessage, setReportingMessage] = useState<Message | null>(null);
   // A photo picked but not sent yet
   const [attachment, setAttachment] = useState<{ file: File; preview: string } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -412,7 +414,10 @@ export default function ChatThreadPage() {
         )}
         <button
           type="button"
-          onClick={() => setIsReportModalOpen(true)}
+          onClick={() => {
+            setReportingMessage(null);
+            setIsReportModalOpen(true);
+          }}
           className="rounded-md px-2.5 py-1.5 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-red-600 dark:hover:text-red-400"
         >
           Report
@@ -563,6 +568,22 @@ export default function ChatThreadPage() {
                       </div>
                     )}
                   </div>
+                  {!isMe && !msg.state && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setReportingMessage(msg);
+                        setIsReportModalOpen(true);
+                      }}
+                      className="mb-1 shrink-0 self-end rounded-full p-1.5 text-slate-400 opacity-70 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-red-600 hover:opacity-100 focus-visible:opacity-100"
+                      aria-label="Report this message"
+                      title="Report this message"
+                    >
+                      <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 21V4m0 0h11l-2 4 2 4H5" />
+                      </svg>
+                    </button>
+                  )}
                 </div>
               </Fragment>
             );
@@ -675,10 +696,20 @@ export default function ChatThreadPage() {
       </div>
 
       <ReportModal
+        key={reportingMessage?.id ?? 'chat'}
         isOpen={isReportModalOpen}
-        onClose={() => setIsReportModalOpen(false)}
+        onClose={() => {
+          setIsReportModalOpen(false);
+          setReportingMessage(null);
+        }}
         reportedUserId={recipientId}
         reportedListingId={listingId}
+        subject={reportingMessage ? 'message' : 'chat'}
+        reportedMessage={
+          reportingMessage
+            ? { id: reportingMessage.id, text: reportingMessage.message_text, hasPhoto: !!reportingMessage.photo_path }
+            : undefined
+        }
       />
     </div>
   );

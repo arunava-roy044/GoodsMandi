@@ -48,7 +48,7 @@ export const NOTICE: Record<'en' | 'hi', Notice> = {
           'Listings: titles, descriptions, prices and photos you post, so buyers can see what you are selling.',
           'Offers and ratings: so sellers can compare offers, and so students can build trust after a sale.',
           'Chat messages and photos: so a buyer and a seller can arrange a meeting and show each other an item. Only the two people in a chat can read the messages or open the photos. Chat photos are kept in private storage, not at a public link.',
-          'Reports and moderation records: reports you make or that are made about you, warnings, bans, and a log of what moderators did. We use these to keep the Platform safe.',
+          'Reports and moderation records: reports you make or that are made about you (including a copy of the reported chat messages and any screenshots you attach), warnings, bans, and a log of what moderators did. We use these to keep the Platform safe.',
           'Notifications: a list of events that concern you, such as a new offer.',
           'Your consent: which version of this notice and the Terms you agreed to, that you confirmed you are 18 or older, and when. We keep this so we can show what you agreed to.',
           'Privacy requests and complaints you send us, and our replies.',

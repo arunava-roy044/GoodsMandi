@@ -88,6 +88,7 @@ export function notificationHref(n: AppNotification): string {
     return `/chat/${n.listing_id}/${n.actor_id}`;
   }
   if (n.kind === 'privacy_request_update') return '/privacy/request';
+  if (n.kind === 'report_reviewed') return '/reports';
   if (n.listing_id) return `/listings/${n.listing_id}`;
   return '/profile';
 }

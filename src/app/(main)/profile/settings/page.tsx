@@ -351,6 +351,7 @@ export default function SettingsPage() {
         </div>
         <div className="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800">
           <SettingsRow href="/listings/my">My listings</SettingsRow>
+          <SettingsRow href="/reports">My reports</SettingsRow>
           <SettingsRow href="/reset-password">Change password</SettingsRow>
           {isAdmin && <SettingsRow href="/admin">Admin dashboard</SettingsRow>}
           <SettingsRow onClick={handleDownloadData}>Download my data</SettingsRow>
