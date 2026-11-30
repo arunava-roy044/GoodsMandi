@@ -108,8 +108,13 @@ export default function SignupPage() {
 
   return (
     <div className="glass-card p-8 rounded-lg w-full">
-      <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-6">Create an account</h2>
-      
+      <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-3">Create an account</h2>
+      <ol className="mb-6 space-y-1 rounded-md border border-emerald-200 dark:border-emerald-500/20 bg-emerald-50 dark:bg-emerald-500/[0.06] px-4 py-3 text-sm text-slate-700 dark:text-slate-300">
+        <li><span className="font-semibold text-emerald-700 dark:text-emerald-400">1.</span> Fill in your details below and tap Sign Up.</li>
+        <li><span className="font-semibold text-emerald-700 dark:text-emerald-400">2.</span> Open your college email in <span className="font-medium">Outlook</span> and click the verify link we send you.</li>
+        <li><span className="font-semibold text-emerald-700 dark:text-emerald-400">3.</span> Come back and log in with your college email and password.</li>
+      </ol>
+
       <form onSubmit={handleSignup} className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Full Name</label>

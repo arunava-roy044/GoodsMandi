@@ -197,8 +197,15 @@ export default function LoginPage() {
   // Normal login form
   return (
     <div className="glass-card p-8 rounded-lg w-full">
-      <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-6">Log in</h2>
-      
+      <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-2">Log in</h2>
+      <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+        New to GoodsMandi?{' '}
+        <Link href="/signup" className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-medium">
+          Sign up first
+        </Link>
+        , verify your email, then log in here.
+      </p>
+
       <form onSubmit={handleLogin} className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
