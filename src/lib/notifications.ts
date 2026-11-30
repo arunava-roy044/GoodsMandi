@@ -20,16 +20,19 @@ export type NotificationKind =
   | 'privacy_request_update'
   | 'listing_restored'
   | 'buyer_cancelled_relisted'
-  | 'buyer_cancelled_promoted';
+  | 'buyer_cancelled_promoted'
+  | 'moderator_message';
 
 export const NOTIFICATION_COLUMNS =
-  'id, kind, listing_id, actor_id, read_at, created_at, actor:profiles!actor_id(name), listing:listings(title)';
+  'id, kind, listing_id, actor_id, message, read_at, created_at, actor:profiles!actor_id(name), listing:listings(title)';
 
 export type AppNotification = {
   id: string;
   kind: NotificationKind;
   listing_id: string | null;
   actor_id: string | null;
+  /** Only set for moderator_message */
+  message?: string | null;
   read_at: string | null;
   created_at: string;
   actor: { name: string } | null;
@@ -76,6 +79,8 @@ export function notificationText(n: AppNotification): string {
       return `${who} cancelled their purchase of ${item}. It is back up for sale.`;
     case 'buyer_cancelled_promoted':
       return `${who} cancelled their purchase of ${item}. Your backup buyer has it now.`;
+    case 'moderator_message':
+      return `Message from the GoodsMandi team: ${n.message?.trim() || 'Please check your listings.'}`;
     case 'privacy_request_update':
       return 'There is an update on your privacy request. Open it to read our reply.';
     default:

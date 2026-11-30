@@ -24,14 +24,14 @@ const PAGE = 50;
 
 const GROUPS: { value: Group; label: string }[] = [
   { value: 'all', label: 'Everything' },
-  { value: 'people', label: 'Bans and warnings' },
+  { value: 'people', label: 'Bans, warnings and messages' },
   { value: 'listings', label: 'Listings' },
   { value: 'privacy', label: 'Privacy and incidents' },
   { value: 'admins', label: 'Admin rights' },
 ];
 
 const ACTIONS: Record<Exclude<Group, 'all'>, string[]> = {
-  people: ['ban', 'unban', 'reset_warnings'],
+  people: ['ban', 'unban', 'reset_warnings', 'send_message'],
   listings: ['remove_listing', 'restore_listing', 'clear_flag'],
   privacy: ['privacy_request_open', 'privacy_request_in_progress', 'privacy_request_resolved', 'privacy_request_rejected', 'incident_logged', 'incident_updated'],
   admins: ['grant_admin', 'revoke_admin'],

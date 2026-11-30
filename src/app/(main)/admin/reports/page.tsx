@@ -40,6 +40,9 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState<'pending' | 'confirmed' | 'dismissed'>('pending');
   const [loading, setLoading] = useState(true);
   const [processingId, setProcessingId] = useState<string | null>(null);
+  // The report whose "Send message" box is open, and what's typed in it
+  const [messageFor, setMessageFor] = useState<string | null>(null);
+  const [messageText, setMessageText] = useState('');
   
   const router = useRouter();
   const { showToast } = useToast();
@@ -169,6 +172,44 @@ export default function AdminDashboard() {
     } finally {
       setProcessingId(null);
     }
+  };
+
+  // A note to the reported student that arrives in their notifications. No warning, no ban.
+  const sendMessage = async (report: Report) => {
+    const text = messageText.trim();
+    if (!text) {
+      showToast('Write a message first.', 'error');
+      return;
+    }
+    setProcessingId(`${report.id}:message`);
+    try {
+      const { error } = await supabase.rpc('admin_send_message', {
+        p_target: report.reported_user_id,
+        p_message: text,
+        p_listing: report.reported_listing_id,
+      });
+      if (error) throw error;
+      showToast(`Message sent to ${report.reported?.name || 'the student'}`, 'success');
+      setMessageFor(null);
+      setMessageText('');
+    } catch (err) {
+      showToast(errorMessage(err, "Couldn't send the message. Please try again."), 'error');
+    } finally {
+      setProcessingId(null);
+    }
+  };
+
+  const openMessage = (report: Report) => {
+    if (messageFor === report.id) {
+      setMessageFor(null);
+      return;
+    }
+    setMessageFor(report.id);
+    setMessageText(
+      report.reported_listing_id
+        ? 'Hi, a student reported one of your listings. Please check that it follows the GoodsMandi rules and update it if needed.'
+        : 'Hi, a student reported your account. Please make sure you follow the GoodsMandi rules.'
+    );
   };
 
   const filteredReports = reports.filter(r => r.status === activeTab);
@@ -347,6 +388,16 @@ export default function AdminDashboard() {
                   </div>
 
                   <div className="flex flex-wrap gap-2 pt-1">
+                    <button
+                      type="button"
+                      disabled={!!processingId}
+                      onClick={() => openMessage(report)}
+                      aria-expanded={messageFor === report.id}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-brand-300 dark:border-brand-500/40 bg-brand-50 dark:bg-brand-500/10 px-3 py-1.5 text-xs font-medium text-brand-700 dark:text-brand-300 hover:bg-brand-100 dark:hover:bg-brand-500/20 disabled:opacity-50"
+                    >
+                      <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                      Send message
+                    </button>
                     {report.reported_listing_id && (
                       <button
                         type="button"
@@ -394,6 +445,35 @@ export default function AdminDashboard() {
                       </button>
                     )}
                   </div>
+
+                  {messageFor === report.id && (
+                    <div className="rounded-lg border border-brand-200 dark:border-brand-500/30 bg-brand-50/60 dark:bg-brand-500/[0.06] p-3 space-y-2">
+                      <label htmlFor={`msg-${report.id}`} className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                        Message to {report.reported?.name || 'this student'}. It shows up in their notifications, from &quot;the GoodsMandi team&quot;.
+                      </label>
+                      <textarea
+                        id={`msg-${report.id}`}
+                        rows={3}
+                        maxLength={1000}
+                        value={messageText}
+                        onChange={(e) => setMessageText(e.target.value)}
+                        className="input-field resize-y text-sm"
+                      />
+                      <div className="flex items-center justify-end gap-2">
+                        <button type="button" onClick={() => setMessageFor(null)} className="btn-ghost px-3 py-1.5 text-xs">
+                          Cancel
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => sendMessage(report)}
+                          disabled={!!processingId || !messageText.trim()}
+                          className="btn-primary px-3 py-1.5 text-xs"
+                        >
+                          {processingId === `${report.id}:message` ? 'Sending...' : 'Send'}
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Actions Column */}

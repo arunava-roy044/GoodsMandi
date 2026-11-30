@@ -54,6 +54,11 @@ INSERT INTO auth.users (id, email, raw_user_meta_data) VALUES
 
 SELECT plan(17);
 
+-- Newer Supabase storage blocks plain DELETEs on storage.objects (the app must use the
+-- Storage API). These tests check the delete policies, so let the DELETE reach them.
+-- Only for this test transaction, which is rolled back.
+SELECT set_config('storage.allow_delete_query', 'true', true);
+
 INSERT INTO public.listings (id, seller_id, title, category, asking_price, product_age)
 VALUES ('10000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-00000000000b', 'Desk lamp', 'Appliances', 100, '1-2 years');
 
