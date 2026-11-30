@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { errorMessage, timeAgo } from '@/lib/utils';
-import { notificationHref, notificationText, type AppNotification } from '@/lib/notifications';
+import { NOTIFICATION_COLUMNS, notificationHref, notificationText, type AppNotification } from '@/lib/notifications';
 
 const PAGE_SIZE = 50;
 
@@ -20,7 +20,7 @@ export default function NotificationsPage() {
       try {
         const { data, error } = await supabase
           .from('notifications')
-          .select('id, kind, listing_id, actor_id, read_at, created_at, actor:profiles!actor_id(name), listing:listings(title)')
+          .select(NOTIFICATION_COLUMNS)
           .order('created_at', { ascending: false })
           .limit(PAGE_SIZE);
         if (error) throw error;

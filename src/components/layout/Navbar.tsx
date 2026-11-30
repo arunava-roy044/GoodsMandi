@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/client'
 import type { User } from '@supabase/supabase-js'
 import { CHAT_READ_EVENT } from '@/lib/chat'
 import ThemeToggle from '@/components/ui/ThemeToggle'
+import NotificationsBell from '@/components/layout/NotificationsBell'
 
 export default function Navbar() {
   const [user, setUser] = useState<User | null>(null)
@@ -160,7 +161,6 @@ export default function Navbar() {
     </span>
   )
 
-  const onNotifications = pathname.startsWith('/notifications')
   const unreadShown = user ? unread : 0
   const chatUnreadShown = user ? chatUnread : 0
   const chatBadge = (link: { href: string }) =>
@@ -172,26 +172,7 @@ export default function Navbar() {
         {chatUnreadShown > 99 ? '99+' : chatUnreadShown}
       </span>
     ) : null
-  const bell = (
-    <Link
-      href="/notifications"
-      aria-label={unreadShown > 0 ? `Notifications, ${unreadShown} unread` : 'Notifications'}
-      title="Notifications"
-      onClick={() => setMobileMenuOpen(false)}
-      className={`relative h-8 w-8 shrink-0 rounded-full flex items-center justify-center border transition-colors ${
-        onNotifications ? 'border-emerald-500 dark:border-emerald-400 bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-slate-500'
-      }`}
-    >
-      <svg className="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-      </svg>
-      {unreadShown > 0 && (
-        <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] rounded-full bg-red-500 px-1 text-[11px] font-semibold leading-[18px] text-white text-center">
-          {unreadShown > 9 ? '9+' : unreadShown}
-        </span>
-      )}
-    </Link>
-  )
+  const bell = <NotificationsBell unread={unreadShown} onOpen={() => setMobileMenuOpen(false)} />
 
   const cornerLink = onProfile
     ? { href: '/profile/settings', label: 'Settings', icon: gear }
