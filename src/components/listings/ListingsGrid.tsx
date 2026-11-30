@@ -131,15 +131,18 @@ export default function ListingsGrid({
   const hasFilters = selectedCategory !== 'All' || searchQuery.trim() !== '';
 
   const chipClass = (active: boolean) =>
-    `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border whitespace-nowrap text-sm transition-colors ${
+    `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border whitespace-nowrap text-sm font-medium transition-colors ${
       active
-        ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-900 dark:border-slate-100'
-        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-white'
+        ? 'bg-brand-600 text-white border-brand-600 shadow-sm dark:bg-brand-500 dark:border-brand-500 dark:text-slate-950'
+        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500/60 hover:text-slate-900 dark:hover:text-white'
     }`;
+  const countClass = (active: boolean) =>
+    `rounded-full px-1.5 text-xs ${active ? 'bg-white/20 text-white dark:bg-slate-950/20 dark:text-slate-950' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'}`;
 
   return (
     <div className="space-y-5">
-      {/* Search and sort */}
+      {/* Search, sort and categories stay pinned under the navbar while scrolling */}
+      <div className="sticky top-16 z-30 -mx-4 sm:-mx-6 lg:-mx-8 space-y-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/90 px-4 sm:px-6 lg:px-8 py-3 backdrop-blur">
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
           <svg
@@ -203,7 +206,7 @@ export default function ListingsGrid({
       <div className="-mx-4 px-4 sm:mx-0 sm:px-0 flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible">
         <button type="button" onClick={() => chooseCategory('All')} className={chipClass(selectedCategory === 'All')}>
           All
-          <span className="text-slate-500">{allCount}</span>
+          <span className={countClass(selectedCategory === 'All')}>{allCount}</span>
         </button>
         {FILTER_CATEGORIES.map((category) => (
           <button
@@ -213,9 +216,10 @@ export default function ListingsGrid({
             className={chipClass(selectedCategory === category)}
           >
             {category}
-            <span className="text-slate-500">{categoryCounts[category] ?? 0}</span>
+            <span className={countClass(selectedCategory === category)}>{categoryCounts[category] ?? 0}</span>
           </button>
         ))}
+      </div>
       </div>
 
       {searchError ? (
