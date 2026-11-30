@@ -90,6 +90,24 @@ export default async function HomePage() {
           )}
         </section>
 
+        <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-10" aria-label="Community rules">
+          <div
+            role="note"
+            className="flex items-start gap-3 rounded-lg border border-red-200 dark:border-red-500/25 bg-red-50 dark:bg-red-500/[0.07] px-4 py-3 text-sm"
+          >
+            <svg className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" />
+            </svg>
+            <p className="text-red-800 dark:text-red-200/90">
+              <span className="font-semibold text-red-900 dark:text-red-100">Play fair. </span>
+              Listing illegal items or spamming during bidding can get your account banned.{' '}
+              <Link href="/terms" className="font-medium underline underline-offset-2 hover:text-red-950 dark:hover:text-white">
+                Read the rules
+              </Link>
+            </p>
+          </div>
+        </section>
+
         <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12" aria-labelledby="categories-heading">
           <h2 id="categories-heading" className="text-sm font-medium text-slate-600 dark:text-slate-400 mb-3">
             Shop by category
