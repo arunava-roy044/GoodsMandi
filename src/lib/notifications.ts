@@ -20,6 +20,9 @@ export type NotificationKind =
   | 'privacy_request_update'
   | 'listing_restored';
 
+export const NOTIFICATION_COLUMNS =
+  'id, kind, listing_id, actor_id, read_at, created_at, actor:profiles!actor_id(name), listing:listings(title)';
+
 export type AppNotification = {
   id: string;
   kind: NotificationKind;
