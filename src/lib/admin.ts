@@ -21,6 +21,7 @@ export const ACTION_LABELS: Record<string, string> = {
   remove_listing: 'Removed a listing',
   restore_listing: 'Restored a listing',
   clear_flag: 'Cleared a flag',
+  send_message: 'Sent a message',
   grant_admin: 'Made someone an admin',
   revoke_admin: 'Removed admin rights',
   privacy_request_in_progress: 'Started a privacy request',

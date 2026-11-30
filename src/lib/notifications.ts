@@ -18,16 +18,19 @@ export type NotificationKind =
   | 'listing_removed'
   | 'listing_expired'
   | 'privacy_request_update'
-  | 'listing_restored';
+  | 'listing_restored'
+  | 'moderator_message';
 
 export const NOTIFICATION_COLUMNS =
-  'id, kind, listing_id, actor_id, read_at, created_at, actor:profiles!actor_id(name), listing:listings(title)';
+  'id, kind, listing_id, actor_id, message, read_at, created_at, actor:profiles!actor_id(name), listing:listings(title)';
 
 export type AppNotification = {
   id: string;
   kind: NotificationKind;
   listing_id: string | null;
   actor_id: string | null;
+  /** Only set for moderator_message */
+  message?: string | null;
   read_at: string | null;
   created_at: string;
   actor: { name: string } | null;
@@ -70,6 +73,8 @@ export function notificationText(n: AppNotification): string {
       return `${item} expired after 60 days without new offers. Open it to renew.`;
     case 'listing_restored':
       return `A moderator put ${item} back up.`;
+    case 'moderator_message':
+      return `Message from the GoodsMandi team: ${n.message?.trim() || 'Please check your listings.'}`;
     case 'privacy_request_update':
       return 'There is an update on your privacy request. Open it to read our reply.';
     default:
