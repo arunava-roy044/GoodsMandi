@@ -79,9 +79,6 @@ export default function ConsentCheck() {
           {' '}<Link href="/privacy" target="_blank" className="text-emerald-600 dark:text-emerald-400 hover:underline">Privacy Notice</Link>.
           Have a look, then tick both boxes to carry on using GoodsMandi.
         </p>
-        <p className="text-xs text-slate-500">
-          Not comfortable with the changes? You can manage your account any time from Settings.
-        </p>
         <label className="flex items-start gap-2">
           <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} className="mt-1 rounded border-slate-300 dark:border-slate-700 text-emerald-600 dark:text-emerald-500 focus:ring-emerald-500 bg-white dark:bg-slate-900" />
           <span>I am 18 years old or older.</span>
@@ -92,7 +89,6 @@ export default function ConsentCheck() {
         </label>
         {error && <p role="alert" className="text-red-700 dark:text-red-300">{error}</p>}
         <div className="flex flex-wrap justify-end gap-2">
-          <Link href="/profile/settings" className="btn-secondary">Account settings</Link>
           <button type="button" className="btn-primary" disabled={!adult || !agreed || saving} onClick={handleAgree}>
             {saving ? 'Saving...' : 'Agree and continue'}
           </button>
