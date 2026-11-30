@@ -100,6 +100,7 @@ export default function PhotoUpload({ photos, onChange, disabled = false }: Phot
       )}
 
       {photos.length < MAX_PHOTOS && (
+        <>
         <label
           onDragOver={(e) => {
             e.preventDefault();
@@ -142,6 +143,32 @@ export default function PhotoUpload({ photos, onChange, disabled = false }: Phot
             {photos.length > 0 && ` ${MAX_PHOTOS - photos.length} left.`}
           </span>
         </label>
+
+        {/* Phones and tablets only (no camera to open on a desktop). The gallery picker above
+            can't open the camera on many Android phones, so this is a separate, direct button. */}
+        <label
+          className={`hidden [@media(pointer:coarse)]:flex items-center justify-center gap-2 rounded-md border border-slate-300 dark:border-slate-700 px-4 py-3 text-sm font-medium text-slate-900 dark:text-white ${
+            disabled ? 'opacity-60' : 'cursor-pointer hover:border-slate-400 dark:hover:border-slate-500'
+          }`}
+        >
+          <input
+            type="file"
+            accept="image/*"
+            capture="environment"
+            disabled={disabled}
+            className="sr-only"
+            onChange={(e) => {
+              if (e.target.files && e.target.files.length > 0) addFiles(e.target.files);
+              e.target.value = '';
+            }}
+          />
+          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 9a2 2 0 012-2h1.5l1-1.5h5l1 1.5H15a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 16a3 3 0 100-6 3 3 0 000 6z" />
+          </svg>
+          Take a photo
+        </label>
+        </>
       )}
 
       {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
