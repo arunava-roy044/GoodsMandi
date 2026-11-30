@@ -95,6 +95,9 @@ SELECT is(tests.value_as('00000000-0000-0000-0000-00000000000b', $$SELECT count(
 SELECT is(tests.value_as('00000000-0000-0000-0000-00000000000e', $$SELECT count(*) FROM storage.objects WHERE bucket_id = 'chat-photos'$$),
     '0', 'a stranger cannot see it');
 
+-- Supabase refuses direct DELETEs on storage.objects unless the Storage API sets this switch.
+-- The app deletes through the API, so set it here to test the delete rules themselves.
+DO $$ BEGIN PERFORM set_config('storage.allow_delete_query', 'true', true); END $$;
 -- Taking files out: only an unsent one of your own
 INSERT INTO storage.objects (bucket_id, name, owner) VALUES ('chat-photos', '00000000-0000-0000-0000-00000000000c/10000000-0000-0000-0000-000000000001/eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee.webp', '00000000-0000-0000-0000-00000000000c');
 SELECT is(tests.value_as('00000000-0000-0000-0000-00000000000c', $$WITH d AS (DELETE FROM storage.objects WHERE name LIKE '%eeeeeeee-eeee%' RETURNING 1) SELECT count(*) FROM d$$),
