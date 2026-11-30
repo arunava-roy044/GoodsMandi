@@ -8,6 +8,9 @@ import { errorMessage, formatPrice } from '@/lib/utils';
 import { CHAT_READ_EVENT, QUICK_REPLIES, dayLabel, isSameDay, messageTime } from '@/lib/chat';
 import ReportModal from '@/components/reports/ReportModal';
 import MyOfferActions from '@/components/listings/MyOfferActions';
+import ChatPhoto from '@/components/chat/ChatPhoto';
+import { discardChatPhoto, isPhotoOnlyText, PHOTO_ONLY_TEXT, uploadChatPhoto } from '@/lib/chatPhotos';
+import { PHOTO_PICK_MAX_MB } from '@/lib/images';
 import Avatar from '@/components/chat/Avatar';
 import { Ticks } from '@/components/chat/ConversationList';
 
@@ -17,6 +20,10 @@ type Message = {
   sender_id: string;
   recipient_id: string;
   created_at: string;
+  photo_path?: string | null;
+  // Only while a photo is still being sent: the file (for Retry) and its local preview
+  localFile?: File;
+  localPreview?: string;
   state?: 'pending' | 'failed';
 };
 
@@ -33,7 +40,7 @@ type ReadRow = { user_id: string; listing_id: string; other_user_id: string; las
 const MESSAGE_MAX = 1000;
 const GROUP_GAP_MS = 5 * 60 * 1000;
 const SAFETY_KEY = 'gm.chat.safetyTipDismissed';
-const MESSAGE_COLUMNS = 'id, message_text, sender_id, recipient_id, created_at';
+const MESSAGE_COLUMNS = 'id, message_text, sender_id, recipient_id, created_at, photo_path';
 
 // Add a message unless we already have it (our own sends arrive twice: insert result + realtime)
 function withMessage(list: Message[], msg: Message): Message[] {
@@ -82,6 +89,9 @@ export default function ChatThreadPage() {
   // Where you had read up to before opening this chat, for the "New messages" line
   const [myPreviousRead, setMyPreviousRead] = useState<string | null>(null);
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
+  // A photo picked but not sent yet
+  const [attachment, setAttachment] = useState<{ file: File; preview: string } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Hidden on the server, and on the client if it was dismissed before
   const safetyDismissedStored = useSyncExternalStore(noSubscribe, readSafetyDismissed, () => true);
@@ -222,19 +232,45 @@ export default function ChatThreadPage() {
     return () => document.removeEventListener('visibilitychange', onVisible);
   }, [markRead, messages, recipientId]);
 
-  const deliver = async (text: string, tempId: string) => {
+  const markFailed = (tempId: string, reason: string) => {
+    // Keep it on screen, marked as not sent, so it can be retried
+    setMessages((prev) => prev.map((m) => (m.id === tempId ? { ...m, state: 'failed' } : m)));
+    setSendError(reason);
+  };
+
+  const deliver = async (text: string, tempId: string, file?: File) => {
     if (!currentUserId) return;
+
+    // A photo goes up first; the message that points at it is added after
+    let photoPath: string | null = null;
+    if (file) {
+      try {
+        photoPath = await uploadChatPhoto(supabase, currentUserId, listingId, file);
+      } catch (err) {
+        console.error('Error uploading chat photo:', errorMessage(err));
+        markFailed(tempId, errorMessage(err, "Photo didn't send. Check your connection, then tap Retry."));
+        return;
+      }
+    }
+
     const { data, error } = await supabase
       .from('chat_messages')
-      .insert({ listing_id: listingId, sender_id: currentUserId, recipient_id: recipientId, message_text: text })
+      .insert({
+        listing_id: listingId,
+        sender_id: currentUserId,
+        recipient_id: recipientId,
+        message_text: text || (photoPath ? PHOTO_ONLY_TEXT : text),
+        ...(photoPath ? { photo_path: photoPath } : {}),
+      })
       .select(MESSAGE_COLUMNS)
       .single();
 
     if (error || !data) {
       console.error('Error sending message:', errorMessage(error));
-      // Keep it on screen, marked as not sent, so it can be retried
-      setMessages((prev) => prev.map((m) => (m.id === tempId ? { ...m, state: 'failed' } : m)));
-      setSendError(
+      // The file never became a message, so don't leave it behind (Retry uploads again)
+      if (photoPath) void discardChatPhoto(supabase, photoPath);
+      markFailed(
+        tempId,
         error?.code === '42501'
           ? "You can't send messages in this chat. The listing may be gone, or this person hasn't made an offer or written to you yet."
           : "Message didn't send. Check your connection, then tap Retry."
@@ -242,12 +278,17 @@ export default function ChatThreadPage() {
       return;
     }
 
-    setMessages((prev) => withMessage(prev.filter((m) => m.id !== tempId), data));
+    setMessages((prev) => {
+      const pending = prev.find((m) => m.id === tempId);
+      if (pending?.localPreview) URL.revokeObjectURL(pending.localPreview);
+      return withMessage(prev.filter((m) => m.id !== tempId), data);
+    });
   };
 
   const send = async () => {
     const text = newMessage.trim().slice(0, MESSAGE_MAX);
-    if (!text || !currentUserId) return;
+    const photo = attachment;
+    if ((!text && !photo) || !currentUserId) return;
 
     // Show the message straight away; swap in the saved row when the insert returns
     const tempId = `pending-${Date.now()}`;
@@ -255,17 +296,20 @@ export default function ChatThreadPage() {
       ...prev,
       {
         id: tempId,
-        message_text: text,
+        message_text: text || (photo ? PHOTO_ONLY_TEXT : ''),
         sender_id: currentUserId,
         recipient_id: recipientId,
         created_at: new Date().toISOString(),
+        localFile: photo?.file,
+        localPreview: photo?.preview,
         state: 'pending',
       },
     ]);
     setNewMessage('');
+    setAttachment(null); // the preview URL now belongs to the message above
     setSendError(null);
     inputRef.current?.focus();
-    await deliver(text, tempId);
+    await deliver(text, tempId, photo?.file);
   };
 
   const retry = async (msg: Message) => {
@@ -274,12 +318,37 @@ export default function ChatThreadPage() {
       ...prev.filter((m) => m.id !== msg.id),
       { ...msg, created_at: new Date().toISOString(), state: 'pending' },
     ]);
-    await deliver(msg.message_text, msg.id);
+    await deliver(isPhotoOnlyText(msg.message_text) ? '' : msg.message_text, msg.id, msg.localFile);
   };
 
   const discard = (msg: Message) => {
+    if (msg.localPreview) URL.revokeObjectURL(msg.localPreview);
     setMessages((prev) => prev.filter((m) => m.id !== msg.id));
     setSendError(null);
+  };
+
+  const pickPhoto = (file: File | undefined) => {
+    if (!file) return;
+    setSendError(null);
+    if (!file.type.startsWith('image/')) {
+      setSendError('Only photos can be sent in chat.');
+      return;
+    }
+    if (file.size > PHOTO_PICK_MAX_MB * 1024 * 1024) {
+      setSendError(`That photo is over ${PHOTO_PICK_MAX_MB} MB.`);
+      return;
+    }
+    setAttachment((previous) => {
+      if (previous) URL.revokeObjectURL(previous.preview);
+      return { file, preview: URL.createObjectURL(file) };
+    });
+  };
+
+  const clearAttachment = () => {
+    setAttachment((previous) => {
+      if (previous) URL.revokeObjectURL(previous.preview);
+      return null;
+    });
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -464,7 +533,12 @@ export default function ChatThreadPage() {
                           : 'border border-slate-200 dark:border-transparent bg-white text-slate-900 dark:bg-slate-800 shadow-sm dark:text-slate-100'
                       } ${msg.state === 'pending' ? 'opacity-70' : ''}`}
                     >
-                      <p className="whitespace-pre-wrap break-words text-[15px] leading-snug">{msg.message_text}</p>
+                      {(msg.localPreview || msg.photo_path) && (
+                        <ChatPhoto path={msg.photo_path} localUrl={msg.localPreview} />
+                      )}
+                      {!((msg.localPreview || msg.photo_path) && isPhotoOnlyText(msg.message_text)) && (
+                        <p className="whitespace-pre-wrap break-words text-[15px] leading-snug">{msg.message_text}</p>
+                      )}
                       <p className={`mt-0.5 flex items-center justify-end gap-1 text-[11px] ${isMe ? 'text-brand-100/70' : 'text-slate-600 dark:text-slate-400'}`}>
                         {msg.state === 'pending' ? (
                           'Sending...'
@@ -529,6 +603,20 @@ export default function ChatThreadPage() {
             ))}
           </div>
         )}
+        {attachment && (
+          <div className="mb-2 flex items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-2">
+            {/* eslint-disable-next-line @next/next/no-img-element -- local preview */}
+            <img src={attachment.preview} alt="Photo to send" className="h-14 w-14 rounded-md object-cover" />
+            <span className="min-w-0 flex-1 truncate text-sm text-slate-600 dark:text-slate-400">
+              Photo ready. Add a message if you like, then send.
+            </span>
+            <button type="button" onClick={clearAttachment} className="rounded-full p-1.5 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-red-600" aria-label="Remove photo">
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        )}
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -536,6 +624,28 @@ export default function ChatThreadPage() {
           }}
           className="flex items-end gap-2"
         >
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            className="sr-only"
+            onChange={(e) => {
+              pickPhoto(e.target.files?.[0]);
+              e.target.value = '';
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={loading || !!loadError}
+            className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-400 hover:text-slate-900 dark:hover:text-white disabled:opacity-50"
+            aria-label="Attach a photo"
+          >
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 9a2 2 0 012-2h1.5l1-1.5h9l1 1.5H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z" />
+            </svg>
+          </button>
           <textarea
             ref={inputRef}
             rows={1}
@@ -543,14 +653,14 @@ export default function ChatThreadPage() {
             maxLength={MESSAGE_MAX}
             onChange={(e) => setNewMessage(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder={loadError ? '' : 'Write a message'}
+            placeholder={loadError ? '' : attachment ? 'Add a message (optional)' : 'Write a message'}
             aria-label="Message"
             disabled={loading || !!loadError}
             className="input-field flex-1 resize-none rounded-2xl leading-snug"
           />
           <button
             type="submit"
-            disabled={!newMessage.trim() || loading || !!loadError}
+            disabled={(!newMessage.trim() && !attachment) || loading || !!loadError}
             className="btn-primary flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full p-0"
             aria-label="Send message"
           >

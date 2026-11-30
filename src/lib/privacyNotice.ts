@@ -47,7 +47,7 @@ export const NOTICE: Record<'en' | 'hi', Notice> = {
           'Profile photo (optional): shown on your profile, listings and chats.',
           'Listings: titles, descriptions, prices and photos you post, so buyers can see what you are selling.',
           'Offers and ratings: so sellers can compare offers, and so students can build trust after a sale.',
-          'Chat messages: so a buyer and a seller can arrange a meeting. Only the two people in a chat can read it.',
+          'Chat messages and photos: so a buyer and a seller can arrange a meeting and show each other an item. Only the two people in a chat can read the messages or open the photos. Chat photos are kept in private storage, not at a public link.',
           'Reports and moderation records: reports you make or that are made about you, warnings, bans, and a log of what moderators did. We use these to keep the Platform safe.',
           'Notifications: a list of events that concern you, such as a new offer.',
           'Your consent: which version of this notice and the Terms you agreed to, that you confirmed you are 18 or older, and when. We keep this so we can show what you agreed to.',
@@ -70,8 +70,8 @@ export const NOTICE: Record<'en' | 'hi', Notice> = {
       {
         title: 'Who sees your data',
         list: [
-          'Other logged-in students see your name, photo, year, branch, rating and active listings. Photos are stored at web links that are not secret: anyone who is given the link to a photo can open it, even without an account. Do not put anything private in a photo.',
-          'Only the two people in a chat see its messages. Moderators can see messages only if someone includes them in a report.',
+          'Other logged-in students see your name, photo, year, branch, rating and active listings. Listing and profile photos are stored at web links that are not secret: anyone who is given the link to a photo can open it, even without an account. Do not put anything private in a photo.',
+          'Only the two people in a chat see its messages and photos. Moderators can see messages and photos only if someone includes them in a report.',
           'Moderators see reports and the content they need to review them.',
           'Admins can also see each account\'s college email, when it last signed in, its warnings and ban, and how many listings, offers, messages and reports it has. They use this only to run and protect the Platform.',
           'Companies that handle data for us (our "Data Processors"): Supabase (database, login and file storage), Vercel (website hosting) and {emailProvider} (sends verification and password-reset emails). They may use your data only to provide their service to us, under their data-processing terms. If we change a provider, we update this notice.',
