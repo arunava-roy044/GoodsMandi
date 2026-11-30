@@ -96,6 +96,9 @@ SELECT is(tests.value_as('00000000-0000-0000-0000-00000000000e', $$SELECT count(
 SELECT is(tests.value_as('00000000-0000-0000-0000-00000000000a', $$SELECT count(*) FROM storage.objects WHERE bucket_id = 'report-evidence'$$), '1', 'an admin can open it');
 SELECT is(tests.value_as('00000000-0000-0000-0000-00000000000b', $$SELECT count(*) FROM storage.objects WHERE bucket_id = 'report-evidence'$$), '0', 'other students cannot');
 SELECT is(tests.value_as('00000000-0000-0000-0000-00000000000c', $$SELECT count(*) FROM storage.objects WHERE bucket_id = 'report-evidence'$$), '0', 'the person reported cannot');
+-- Supabase refuses direct DELETEs on storage.objects unless the Storage API sets this switch.
+-- The app deletes through the API, so set it here to test the delete rules themselves.
+DO $$ BEGIN PERFORM set_config('storage.allow_delete_query', 'true', true); END $$;
 SELECT is(tests.value_as('00000000-0000-0000-0000-00000000000e', $$WITH d AS (DELETE FROM storage.objects WHERE bucket_id = 'report-evidence' RETURNING 1) SELECT count(*) FROM d$$), '0', 'a screenshot that is part of a report cannot be deleted');
 
 -- Moderators see chat photos only when they are in a reported chat
