@@ -21,6 +21,8 @@ type Message = {
   recipient_id: string;
   created_at: string;
   photo_path?: string | null;
+  // Set when the sender deleted it for both people
+  deleted_at?: string | null;
   // Only while a photo is still being sent: the file (for Retry) and its local preview
   localFile?: File;
   localPreview?: string;
@@ -40,7 +42,7 @@ type ReadRow = { user_id: string; listing_id: string; other_user_id: string; las
 const MESSAGE_MAX = 1000;
 const GROUP_GAP_MS = 5 * 60 * 1000;
 const SAFETY_KEY = 'gm.chat.safetyTipDismissed';
-const MESSAGE_COLUMNS = 'id, message_text, sender_id, recipient_id, created_at, photo_path';
+const MESSAGE_COLUMNS = 'id, message_text, sender_id, recipient_id, created_at, photo_path, deleted_at';
 
 // Add a message unless we already have it (our own sends arrive twice: insert result + realtime)
 function withMessage(list: Message[], msg: Message): Message[] {
@@ -197,6 +199,16 @@ export default function ChatThreadPage() {
               if (fromThem && document.visibilityState === 'visible') markRead();
             }
           )
+          // A message deleted by its sender: show it as deleted on both screens
+          .on(
+            'postgres_changes',
+            { event: 'UPDATE', schema: 'public', table: 'chat_messages', filter: `listing_id=eq.${listingId}` },
+            (payload) => {
+              const msg = payload.new as Message;
+              if (!msg.deleted_at) return;
+              setMessages((prev) => prev.map((m) => (m.id === msg.id ? { ...m, ...msg } : m)));
+            }
+          )
           // The other person opening this chat, for "Seen"
           .on(
             'postgres_changes',
@@ -351,6 +363,23 @@ export default function ChatThreadPage() {
       if (previous) URL.revokeObjectURL(previous.preview);
       return null;
     });
+  };
+
+  // Delete one of your own sent messages, for both people
+  const deleteMessage = async (msg: Message) => {
+    if (!window.confirm('Delete this message for everyone? This can’t be undone.')) return;
+    const before = messages;
+    setMessages((prev) =>
+      prev.map((m) =>
+        m.id === msg.id ? { ...m, message_text: 'This message was deleted', photo_path: null, deleted_at: new Date().toISOString() } : m
+      )
+    );
+    const { error } = await supabase.rpc('delete_chat_message', { p_message: msg.id });
+    if (error) {
+      console.error('Error deleting message:', error.message);
+      setMessages(before);
+      setSendError("Couldn't delete that message. Please try again.");
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -528,7 +557,29 @@ export default function ChatThreadPage() {
                       {endsGroup && <Avatar name={displayName} photo={recipientPhoto} size="sm" />}
                     </span>
                   )}
+                  {isMe && !msg.state && !msg.deleted_at && (
+                    <button
+                      type="button"
+                      onClick={() => deleteMessage(msg)}
+                      className="mb-1 shrink-0 self-end rounded-full p-1.5 text-slate-400 opacity-70 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-red-600 dark:hover:text-red-400 hover:opacity-100 focus-visible:opacity-100"
+                      aria-label="Delete this message"
+                      title="Delete this message"
+                    >
+                      <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.87 12.14A2 2 0 0116.14 21H7.86a2 2 0 01-1.99-1.86L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  )}
                   <div className={`flex max-w-[80%] flex-col sm:max-w-[65%] ${isMe ? 'items-end' : 'items-start'}`}>
+                    {msg.deleted_at ? (
+                      <div className={`${corners} flex items-center gap-1.5 border border-dashed border-slate-300 dark:border-slate-700 bg-transparent px-3.5 py-2 text-sm italic text-slate-500 dark:text-slate-400`}>
+                        <svg className="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.36 18.36A9 9 0 015.64 5.64m12.72 12.72A9 9 0 005.64 5.64m12.72 12.72L5.64 5.64" />
+                        </svg>
+                        {isMe ? 'You deleted this message' : 'This message was deleted'}
+                        <span className="ml-1 not-italic text-[11px] text-slate-400 dark:text-slate-500">{messageTime(msg.created_at)}</span>
+                      </div>
+                    ) : (
                     <div
                       className={`${corners} px-3.5 py-2 shadow-sm ${
                         isMe
@@ -557,6 +608,7 @@ export default function ChatThreadPage() {
                         )}
                       </p>
                     </div>
+                    )}
                     {msg.state === 'failed' && (
                       <div className="mt-1 flex gap-3 text-xs">
                         <button type="button" onClick={() => retry(msg)} className="font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
@@ -568,7 +620,7 @@ export default function ChatThreadPage() {
                       </div>
                     )}
                   </div>
-                  {!isMe && !msg.state && (
+                  {!isMe && !msg.state && !msg.deleted_at && (
                     <button
                       type="button"
                       onClick={() => {
