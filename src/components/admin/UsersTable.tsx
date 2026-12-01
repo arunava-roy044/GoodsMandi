@@ -46,6 +46,23 @@ export default function UsersTable({ initialFilter, initialQuery }: { initialFil
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const requestId = useRef(0);
+  const [resettingId, setResettingId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  // Set someone's warnings back to 0 from the list (also on their detail page)
+  const resetWarnings = async (u: UserRow) => {
+    if (!window.confirm(`Reset ${u.name}'s warnings to 0?`)) return;
+    setResettingId(u.id);
+    setNotice(null);
+    const { error: rpcError } = await supabase.rpc('admin_reset_warnings', { target: u.id, reason: null });
+    setResettingId(null);
+    if (rpcError) {
+      setNotice(errorMessage(rpcError, "Couldn't reset the warnings. Please try again."));
+      return;
+    }
+    setRows((prev) => prev.map((r) => (r.id === u.id ? { ...r, warning_count: 0 } : r)));
+    setNotice(`${u.name}'s warnings are back to 0.`);
+  };
 
   useEffect(() => {
     const id = ++requestId.current;
@@ -74,6 +91,11 @@ export default function UsersTable({ initialFilter, initialQuery }: { initialFil
 
   return (
     <section aria-label="Users">
+      {notice && (
+        <p role="status" className="mb-4 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-700 dark:text-slate-300">
+          {notice}
+        </p>
+      )}
       <div className="mb-5 flex flex-col gap-4">
         <input
           type="search"
@@ -123,7 +145,19 @@ export default function UsersTable({ initialFilter, initialQuery }: { initialFil
                     <div className="flex flex-wrap gap-1.5">
                       {u.is_admin && <span className="badge-info">Admin</span>}
                       {u.banned && <span className="badge-danger">Banned</span>}
-                      {u.warning_count > 0 && <span className="badge-warning">{u.warning_count}/3 warnings</span>}
+                      {u.warning_count > 0 && (
+                        <>
+                          <span className="badge-warning">{u.warning_count}/3 warnings</span>
+                          <button
+                            type="button"
+                            onClick={() => resetWarnings(u)}
+                            disabled={resettingId === u.id}
+                            className="rounded-md border border-slate-300 dark:border-slate-700 px-2 py-0.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50"
+                          >
+                            {resettingId === u.id ? 'Resetting...' : 'Reset to 0'}
+                          </button>
+                        </>
+                      )}
                       {!u.is_admin && !u.banned && u.warning_count === 0 && <span className="text-slate-400 dark:text-slate-600">—</span>}
                     </div>
                   </td>
