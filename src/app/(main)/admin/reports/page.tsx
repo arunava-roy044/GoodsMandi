@@ -306,7 +306,7 @@ export default function AdminDashboard() {
       )}
 
       {/* Tabs */}
-      <div className="flex space-x-1 mb-6 p-1 bg-slate-50 dark:bg-slate-800/50 rounded-lg inline-flex">
+      <div className="flex flex-wrap gap-1 mb-6 p-1 bg-slate-50 dark:bg-slate-800/50 rounded-lg w-fit max-w-full">
         {(['pending', 'confirmed', 'dismissed'] as const).map((tab) => (
           <button
             key={tab}

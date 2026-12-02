@@ -570,7 +570,7 @@ export default function ChatThreadPage() {
                       </svg>
                     </button>
                   )}
-                  <div className={`flex max-w-[80%] flex-col sm:max-w-[65%] ${isMe ? 'items-end' : 'items-start'}`}>
+                  <div className={`flex min-w-0 max-w-[80%] flex-col sm:max-w-[65%] ${isMe ? 'items-end' : 'items-start'}`}>
                     {msg.deleted_at ? (
                       <div className={`${corners} flex items-center gap-1.5 border border-dashed border-slate-300 dark:border-slate-700 bg-transparent px-3.5 py-2 text-sm italic text-slate-500 dark:text-slate-400`}>
                         <svg className="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -593,7 +593,7 @@ export default function ChatThreadPage() {
                         <ChatPhoto path={msg.photo_path} localUrl={msg.localPreview} />
                       )}
                       {!((msg.localPreview || msg.photo_path) && isPhotoOnlyText(msg.message_text)) && (
-                        <p className="whitespace-pre-wrap break-words text-[15px] leading-snug">{msg.message_text}</p>
+                        <p className="whitespace-pre-wrap [overflow-wrap:anywhere] text-[15px] leading-snug">{msg.message_text}</p>
                       )}
                       <p className={`mt-0.5 flex items-center justify-end gap-1 text-[11px] ${isMe ? 'text-brand-100/70' : 'text-slate-600 dark:text-slate-400'}`}>
                         {msg.state === 'pending' ? (

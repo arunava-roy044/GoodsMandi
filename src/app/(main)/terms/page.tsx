@@ -60,7 +60,7 @@ export default async function TermsPage({
         Home
       </Link>
 
-      <article className="glass-card p-6 sm:p-10" lang={language}>
+      <article className="glass-card p-6 sm:p-10 break-words" lang={language}>
         <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-3xl font-semibold text-slate-900 dark:text-white mb-1">{terms.title}</h1>
