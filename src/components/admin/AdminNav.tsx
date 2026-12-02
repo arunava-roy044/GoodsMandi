@@ -19,7 +19,7 @@ export default function AdminNav({ badges }: { badges: Badges }) {
   ];
 
   return (
-    <nav aria-label="Admin sections" className="mb-8 -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+    <nav aria-label="Admin sections" className="relative mb-8 -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
       <ul className="flex min-w-max gap-1 border-b border-slate-200 dark:border-slate-800">
         {tabs.map((tab) => {
           const active = tab.exact ? pathname === tab.href : pathname === tab.href || pathname.startsWith(tab.href + '/');
