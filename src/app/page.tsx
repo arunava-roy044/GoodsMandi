@@ -108,7 +108,7 @@ export default async function HomePage() {
             <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/15 blur-3xl" aria-hidden="true" />
             <div className="absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-teal-300/20 blur-3xl" aria-hidden="true" />
 
-            <div className="relative grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+            <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium ring-1 ring-white/25">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-200" aria-hidden="true" />
@@ -132,7 +132,7 @@ export default async function HomePage() {
                         id="home-search"
                         name="q"
                         type="search"
-                        placeholder="What are you looking for?"
+                        placeholder="Search listings"
                         className="min-w-0 flex-1 rounded-lg bg-transparent px-3 py-2 text-slate-900 placeholder-slate-400 outline-none dark:text-white dark:placeholder-slate-500"
                       />
                       <button type="submit" className="btn-primary px-4 py-2 text-sm">
@@ -252,7 +252,7 @@ export default async function HomePage() {
             {[...LISTING_CATEGORIES, CATEGORY_OTHER].map((category) => {
               const count = categoryCounts[category] ?? 0;
               return (
-                <li key={category}>
+                <li key={category} className="last:odd:col-span-2 lg:last:odd:col-span-1">
                   <Link
                     href={`/listings?category=${encodeURIComponent(category)}`}
                     className="flex h-full items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 sm:p-4 shadow-sm dark:shadow-none transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md dark:hover:border-brand-500/40"
