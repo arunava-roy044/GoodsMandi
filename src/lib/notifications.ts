@@ -21,6 +21,7 @@ export type NotificationKind =
   | 'listing_restored'
   | 'buyer_cancelled_relisted'
   | 'buyer_cancelled_promoted'
+  | 'listing_edited'
   | 'moderator_message';
 
 export const NOTIFICATION_COLUMNS =
@@ -77,6 +78,8 @@ export function notificationText(n: AppNotification): string {
       return `A moderator put ${item} back up.`;
     case 'buyer_cancelled_relisted':
       return `${who} cancelled their purchase of ${item}. It is back up for sale.`;
+    case 'listing_edited':
+      return `${who} edited ${item}. Check the price and photos, then change or keep your offer.`;
     case 'buyer_cancelled_promoted':
       return `${who} cancelled their purchase of ${item}. Your backup buyer has it now.`;
     case 'moderator_message':

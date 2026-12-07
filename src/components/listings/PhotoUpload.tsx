@@ -8,13 +8,17 @@ interface PhotoUploadProps {
   photos: File[];
   onChange: (photos: File[]) => void;
   disabled?: boolean;
+  /** Photos a listing already has (when editing). They count toward the limit and come first. */
+  existing?: string[];
+  onRemoveExisting?: (index: number) => void;
 }
 
 const MAX_PHOTOS = MAX_PHOTOS_PER_LISTING;
 // Photos are shrunk before upload, so big camera originals are fine
 const MAX_SIZE_MB = PHOTO_PICK_MAX_MB;
 
-export default function PhotoUpload({ photos, onChange, disabled = false }: PhotoUploadProps) {
+export default function PhotoUpload({ photos, onChange, disabled = false, existing = [], onRemoveExisting }: PhotoUploadProps) {
+  const total = existing.length + photos.length;
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -26,7 +30,7 @@ export default function PhotoUpload({ photos, onChange, disabled = false }: Phot
     setError(null);
     const problems: string[] = [];
     const accepted: File[] = [];
-    const room = MAX_PHOTOS - photos.length;
+    const room = MAX_PHOTOS - total;
 
     for (const file of Array.from(files)) {
       if (!file.type.startsWith('image/')) {
@@ -58,13 +62,40 @@ export default function PhotoUpload({ photos, onChange, disabled = false }: Phot
 
   return (
     <div className="space-y-3">
-      {photos.length > 0 && (
+      {total > 0 && (
         <ul className="grid grid-cols-3 sm:grid-cols-5 gap-3">
+          {existing.map((url, index) => (
+            <li
+              key={url}
+              className={`relative aspect-square rounded-md overflow-hidden bg-slate-100 dark:bg-slate-800 border ${
+                index === 0 ? 'border-brand-500' : 'border-slate-300 dark:border-slate-700'
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- the listing's current photo */}
+              <img src={url} alt={`Current photo ${index + 1}`} className="h-full w-full object-cover" />
+              <button
+                type="button"
+                onClick={() => onRemoveExisting?.(index)}
+                disabled={disabled}
+                className="absolute top-1 right-1 rounded-full bg-black/50 dark:bg-black/70 p-1 text-white hover:bg-red-600"
+                aria-label={`Remove current photo ${index + 1}`}
+              >
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+              {index === 0 && (
+                <span className="absolute bottom-0 inset-x-0 bg-brand-600 py-0.5 text-center text-[11px] font-medium text-white">
+                  Cover
+                </span>
+              )}
+            </li>
+          ))}
           {photos.map((photo, index) => (
             <li
               key={previews[index]}
               className={`relative aspect-square rounded-md overflow-hidden bg-slate-100 dark:bg-slate-800 border ${
-                index === 0 ? 'border-brand-500' : 'border-slate-300 dark:border-slate-700'
+                index + existing.length === 0 ? 'border-brand-500' : 'border-slate-300 dark:border-slate-700'
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview */}
@@ -80,11 +111,11 @@ export default function PhotoUpload({ photos, onChange, disabled = false }: Phot
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
-              {index === 0 ? (
+              {index + existing.length === 0 ? (
                 <span className="absolute bottom-0 inset-x-0 bg-brand-600 py-0.5 text-center text-[11px] font-medium text-white">
                   Cover
                 </span>
-              ) : (
+              ) : existing.length > 0 ? null : (
                 <button
                   type="button"
                   onClick={() => makeMain(index)}
@@ -99,7 +130,7 @@ export default function PhotoUpload({ photos, onChange, disabled = false }: Phot
         </ul>
       )}
 
-      {photos.length < MAX_PHOTOS && (
+      {total < MAX_PHOTOS && (
         <>
         <label
           onDragOver={(e) => {
@@ -113,7 +144,7 @@ export default function PhotoUpload({ photos, onChange, disabled = false }: Phot
             if (!disabled && e.dataTransfer.files.length > 0) addFiles(e.dataTransfer.files);
           }}
           className={`flex flex-col items-center justify-center gap-1 rounded-md border-2 border-dashed px-4 text-center transition-colors cursor-pointer ${
-            photos.length > 0 ? 'py-4' : 'py-8'
+            total > 0 ? 'py-4' : 'py-8'
           } ${
             isDragging
               ? 'border-brand-500 bg-brand-500/10'
@@ -136,11 +167,11 @@ export default function PhotoUpload({ photos, onChange, disabled = false }: Phot
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
           </svg>
           <span className="text-sm font-medium text-slate-900 dark:text-white">
-            {photos.length > 0 ? 'Add more photos' : 'Add photos'}
+            {total > 0 ? 'Add more photos' : 'Add photos'}
           </span>
           <span className="text-xs text-slate-500">
             Tap to choose or drag here. Up to {MAX_PHOTOS}, {MAX_SIZE_MB} MB each.
-            {photos.length > 0 && ` ${MAX_PHOTOS - photos.length} left.`}
+            {total > 0 && ` ${MAX_PHOTOS - total} left.`}
           </span>
         </label>
 

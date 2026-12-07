@@ -25,6 +25,7 @@ type ListingDetail = {
   photos: string[] | null;
   status: 'active' | 'sold' | 'removed';
   selected_bidder_id: string | null;
+  edited_at: string | null;
   removed_reason: 'seller' | 'admin' | 'banned' | 'expired' | null;
   created_at: string;
   seller: {
@@ -124,7 +125,18 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
       {isSeller && (
         <div className="mb-6 flex flex-col gap-3 rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-4 sm:flex-row sm:items-center sm:justify-between">
           <span className="font-medium text-emerald-700 dark:text-emerald-300">This is your listing</span>
-          {isActive && <DeleteListingButton listingId={listing.id} />}
+          {isActive && (
+            <div className="flex flex-wrap items-center gap-3">
+              {listing.edited_at ? (
+                <span className="text-sm text-emerald-800/80 dark:text-emerald-200/80">You&apos;ve used your one edit</span>
+              ) : (
+                <Link href={`/listings/${listing.id}/edit`} className="btn-secondary px-3 py-1.5 text-sm">
+                  Edit listing (1 edit left)
+                </Link>
+              )}
+              <DeleteListingButton listingId={listing.id} />
+            </div>
+          )}
         </div>
       )}
 
@@ -205,7 +217,10 @@ export default function ListingDetailClient({ listing, categoryColor, serverUser
             </div>
 
             <h1 className="text-2xl font-semibold text-slate-900 dark:text-white mb-1 break-words">{listing.title}</h1>
-            <div className="text-sm text-slate-600 dark:text-slate-400 mb-5">Listed {timeAgo(listing.created_at)}</div>
+            <div className="text-sm text-slate-600 dark:text-slate-400 mb-5">
+              Listed {timeAgo(listing.created_at)}
+              {listing.edited_at && <> · Edited {timeAgo(listing.edited_at)}</>}
+            </div>
             <div className="text-3xl font-semibold text-slate-900 dark:text-white mb-5">{formatPrice(Number(listing.asking_price))}</div>
 
             {/* Buyer actions */}
