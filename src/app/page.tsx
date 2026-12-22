@@ -4,6 +4,7 @@ import Footer from '@/components/layout/Footer';
 import ListingCard from '@/components/listings/ListingCard';
 import CategoryIcon from '@/components/listings/CategoryIcon';
 import { createClient } from '@/lib/supabase/server';
+import { GUIDES } from '@/lib/guides';
 import { CATEGORY_OTHER, LISTING_CATEGORIES } from '@/lib/constants';
 
 export const dynamic = 'force-dynamic';
@@ -274,7 +275,7 @@ export default async function HomePage() {
         </section>
 
         {/* Newest listings */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-24" aria-labelledby="feed-heading">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-16" aria-labelledby="feed-heading">
           <div className="mb-5">
             <h2 id="feed-heading" className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               Just listed
@@ -321,6 +322,34 @@ export default async function HomePage() {
               )}
             </div>
           )}
+        </section>
+
+        {/* Guides */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-24" aria-labelledby="guides-heading">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="guides-heading" className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Student guides
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">Buy better, sell faster and stay safe</p>
+            </div>
+            <Link href="/guides" className="text-sm font-medium text-brand-700 dark:text-brand-300 hover:underline underline-offset-4">
+              All guides &rarr;
+            </Link>
+          </div>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {GUIDES.slice(0, 3).map((guide) => (
+              <li key={guide.slug}>
+                <Link
+                  href={`/guides/${guide.slug}`}
+                  className="block h-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm dark:shadow-none transition-colors hover:border-brand-300 dark:hover:border-brand-500/40"
+                >
+                  <h3 className="font-semibold text-slate-900 dark:text-white">{guide.title}</h3>
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{guide.description}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
 
