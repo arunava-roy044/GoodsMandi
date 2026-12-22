@@ -53,6 +53,9 @@ export async function updateSession(request: NextRequest) {
   const isPublicRoute = request.nextUrl.pathname === '/' ||
     request.nextUrl.pathname.startsWith('/terms') ||
     request.nextUrl.pathname === '/privacy' ||
+    request.nextUrl.pathname === '/about' ||
+    request.nextUrl.pathname === '/guides' ||
+    request.nextUrl.pathname.startsWith('/guides/') ||
     request.nextUrl.pathname.startsWith('/auth/callback');
 
   if (!user && !isAuthRoute && !isPublicRoute) {

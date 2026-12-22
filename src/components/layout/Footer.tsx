@@ -9,7 +9,13 @@ export default function Footer() {
           <p className="text-sm text-slate-500 mt-1">Buy and sell within your college community.</p>
         </div>
         
-        <div className="flex space-x-6 text-sm">
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+          <Link href="/about" className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+            About
+          </Link>
+          <Link href="/guides" className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+            Guides
+          </Link>
           <Link href="/terms" className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
             Terms of Service
           </Link>
